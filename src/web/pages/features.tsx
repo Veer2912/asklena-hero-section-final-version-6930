@@ -28,7 +28,8 @@ import {
   NeuralModule,
   SystemButton,
   StatusIndicator,
-  DataNode,
+  AuroraText,
+  MagneticHover,
 } from "../components/system/SystemComponents";
 
 const featureCategories = [
@@ -36,6 +37,7 @@ const featureCategories = [
     id: "voice",
     title: "Voice Processing",
     icon: Mic,
+    color: "cyan",
     features: [
       {
         icon: Mic,
@@ -64,6 +66,7 @@ const featureCategories = [
     id: "ai",
     title: "AI Intelligence",
     icon: Brain,
+    color: "violet",
     features: [
       {
         icon: Brain,
@@ -92,6 +95,7 @@ const featureCategories = [
     id: "enterprise",
     title: "Enterprise",
     icon: Shield,
+    color: "amber",
     features: [
       {
         icon: Shield,
@@ -120,6 +124,7 @@ const featureCategories = [
     id: "analytics",
     title: "Analytics",
     icon: BarChart3,
+    color: "rose",
     features: [
       {
         icon: BarChart3,
@@ -153,10 +158,17 @@ const additionalFeatures = [
   "Version control", "Custom models", "API rate controls",
 ];
 
+const colorMap: Record<string, { bg: string; border: string; text: string }> = {
+  cyan: { bg: "bg-cyan-500/10", border: "border-cyan-500/20", text: "text-cyan-400" },
+  violet: { bg: "bg-violet-500/10", border: "border-violet-500/20", text: "text-violet-400" },
+  amber: { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-400" },
+  rose: { bg: "bg-rose-500/10", border: "border-rose-500/20", text: "text-rose-400" },
+};
+
 function Features() {
   return (
-    <div className="min-h-screen bg-[#030305] text-white overflow-x-hidden">
-      <div className="fixed inset-0 system-grid opacity-40 pointer-events-none" />
+    <div className="min-h-screen bg-[#09090B] text-white overflow-x-hidden">
+      <div className="fixed inset-0 system-grid opacity-30 pointer-events-none" />
       <div className="fixed inset-0 bg-radial-top pointer-events-none" />
       <div className="fixed inset-0 bg-vignette pointer-events-none" />
       <div className="noise-overlay" />
@@ -172,15 +184,15 @@ function Features() {
             transition={{ duration: 0.6 }}
             className="max-w-4xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.02] border border-white/[0.06] mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] mb-8">
               <Zap className="w-4 h-4 text-cyan-400" />
-              <span className="font-mono text-sm text-white/50">system.features</span>
+              <span className="text-sm text-white/50">system.features</span>
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8">
               <span className="text-white">Complete</span>
               <br />
-              <span className="text-glow-blue">Feature Matrix</span>
+              <AuroraText className="text-5xl sm:text-6xl lg:text-7xl font-bold">Feature Matrix</AuroraText>
             </h1>
 
             <p className="text-xl text-white/50 leading-relaxed max-w-2xl">
@@ -192,66 +204,67 @@ function Features() {
       </section>
 
       {/* Feature Categories */}
-      {featureCategories.map((category, categoryIndex) => (
-        <section key={category.id} className="relative py-20">
-          <div className="max-w-6xl mx-auto px-6">
-            {/* Category header */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <div className="flex items-center gap-4 mb-2">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/10" />
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                    <category.icon className="w-4 h-4 text-blue-400" />
+      {featureCategories.map((category, categoryIndex) => {
+        const categoryColors = colorMap[category.color];
+        return (
+          <section key={category.id} className="relative py-20">
+            <div className="max-w-6xl mx-auto px-6">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="mb-12"
+              >
+                <div className="flex items-center gap-4 mb-2">
+                  <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/10" />
+                  <div className="flex items-center gap-3">
+                    <div className={`w-9 h-9 rounded-xl ${categoryColors.bg} border ${categoryColors.border} flex items-center justify-center`}>
+                      <category.icon className={`w-4 h-4 ${categoryColors.text}`} />
+                    </div>
+                    <span className="text-sm text-white/40 uppercase tracking-widest">
+                      {category.title}
+                    </span>
                   </div>
-                  <span className="font-mono text-xs text-white/40 uppercase tracking-widest">
-                    // {category.title}
-                  </span>
+                  <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/10" />
                 </div>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/10" />
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Feature modules */}
-            <div className="grid md:grid-cols-3 gap-4">
-              {category.features.map((feature, i) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <NeuralModule className="h-full">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                        <feature.icon className="w-5 h-5 text-blue-400" />
-                      </div>
-                      <StatusIndicator status="online" showPulse={false} />
-                    </div>
-                    
-                    <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-                    <p className="text-sm text-white/50 leading-relaxed mb-4">{feature.description}</p>
-                    
-                    <div className="flex gap-4 pt-4 border-t border-white/[0.04]">
-                      {Object.entries(feature.metrics).map(([key, val]) => (
-                        <div key={key} className="font-mono">
-                          <div className="text-[10px] text-white/30 uppercase">{key}</div>
-                          <div className="text-sm text-cyan-400/80">{val}</div>
+              <div className="grid md:grid-cols-3 gap-5">
+                {category.features.map((feature, i) => (
+                  <motion.div
+                    key={feature.title}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1 }}
+                  >
+                    <NeuralModule className="h-full">
+                      <div className="flex items-start justify-between mb-5">
+                        <div className={`w-14 h-14 rounded-xl ${categoryColors.bg} border ${categoryColors.border} flex items-center justify-center`}>
+                          <feature.icon className={`w-6 h-6 ${categoryColors.text}`} />
                         </div>
-                      ))}
-                    </div>
-                  </NeuralModule>
-                </motion.div>
-              ))}
+                        <StatusIndicator status="online" showPulse={false} />
+                      </div>
+                      
+                      <h3 className="text-lg font-semibold text-white mb-3">{feature.title}</h3>
+                      <p className="text-sm text-white/50 leading-relaxed mb-5">{feature.description}</p>
+                      
+                      <div className="flex gap-5 pt-5 border-t border-white/[0.05]">
+                        {Object.entries(feature.metrics).map(([key, val]) => (
+                          <div key={key}>
+                            <div className="text-[11px] text-white/30 uppercase tracking-wider mb-1">{key}</div>
+                            <div className="text-sm font-medium text-cyan-400/90">{val}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </NeuralModule>
+                  </motion.div>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
 
       {/* Additional Features Grid */}
       <section className="relative py-24">
@@ -260,17 +273,17 @@ function Features() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14"
           >
-            <span className="font-mono text-xs text-white/30 uppercase tracking-widest mb-4 block">
-              // Extended Capabilities
+            <span className="text-sm text-white/30 uppercase tracking-widest mb-4 block">
+              Extended Capabilities
             </span>
             <h2 className="text-3xl font-bold text-white">
               Plus Much More
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {additionalFeatures.map((feature, i) => (
               <motion.div
                 key={feature}
@@ -278,12 +291,12 @@ function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.03 }}
-                className="flex items-center gap-3 p-4 rounded-lg bg-white/[0.02] border border-white/[0.05]"
+                className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-white/[0.1] transition-all"
               >
-                <div className="w-5 h-5 rounded bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
-                  <Check className="w-3 h-3 text-emerald-400" />
+                <div className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
                 </div>
-                <span className="text-sm text-white/60 font-mono">{feature}</span>
+                <span className="text-sm text-white/60">{feature}</span>
               </motion.div>
             ))}
           </div>
@@ -297,10 +310,10 @@ function Features() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14"
           >
-            <span className="font-mono text-xs text-white/30 uppercase tracking-widest mb-4 block">
-              // Benchmark Analysis
+            <span className="text-sm text-white/30 uppercase tracking-widest mb-4 block">
+              Benchmark Analysis
             </span>
             <h2 className="text-3xl font-bold text-white">
               Why AskLena
@@ -317,9 +330,9 @@ function Features() {
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-white/[0.06]">
-                      <th className="text-left p-6 font-mono text-xs text-white/40 uppercase">Metric</th>
+                      <th className="text-left p-6 text-xs text-white/40 uppercase tracking-wider">Metric</th>
                       <th className="text-center p-6 font-semibold text-cyan-400">AskLena</th>
-                      <th className="text-center p-6 font-mono text-xs text-white/40">Industry Avg</th>
+                      <th className="text-center p-6 text-xs text-white/40">Industry Avg</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -332,11 +345,11 @@ function Features() {
                       { metric: "SOC 2 Certified", asklena: true, others: "Varies" },
                     ].map((row, i) => (
                       <tr key={row.metric} className={i !== 5 ? "border-b border-white/[0.04]" : ""}>
-                        <td className="p-6 text-white/60 font-mono text-sm">{row.metric}</td>
+                        <td className="p-6 text-white/60 text-sm">{row.metric}</td>
                         <td className="p-6 text-center">
                           {typeof row.asklena === "boolean" ? (
                             row.asklena ? (
-                              <div className="w-6 h-6 rounded bg-emerald-500/20 flex items-center justify-center mx-auto">
+                              <div className="w-7 h-7 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto">
                                 <Check className="w-4 h-4 text-emerald-400" />
                               </div>
                             ) : (
@@ -346,7 +359,7 @@ function Features() {
                             <span className="text-white font-semibold">{row.asklena}</span>
                           )}
                         </td>
-                        <td className="p-6 text-center text-white/40 font-mono text-sm">
+                        <td className="p-6 text-center text-white/40 text-sm">
                           {typeof row.others === "boolean" ? (
                             row.others ? (
                               <Check className="w-4 h-4 text-emerald-400 mx-auto" />
@@ -367,36 +380,41 @@ function Features() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative py-24">
+      {/* CTA Section */}
+      <section className="relative py-32">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <SystemPanel className="p-12" glow>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl font-bold text-white mb-4">
-                Experience the Platform
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
+            <SystemPanel className="p-12 md:p-20" glow>
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
+                Ready to Experience the Difference?
               </h2>
-              <p className="text-lg text-white/50 max-w-xl mx-auto mb-8">
-                Start building with every feature included. No restrictions.
+              <p className="text-lg text-white/50 max-w-xl mx-auto mb-10 leading-relaxed">
+                Start your free trial today and see why teams choose AskLena.
               </p>
+              
               <div className="flex flex-wrap justify-center gap-4">
                 <Link href="/signup">
-                  <SystemButton variant="primary">
-                    <span>Start Free Trial</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </SystemButton>
+                  <MagneticHover strength={0.15}>
+                    <SystemButton variant="primary" className="text-base px-10 py-4">
+                      <span>Start Free Trial</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </SystemButton>
+                  </MagneticHover>
                 </Link>
-                <Link href="/contact">
-                  <SystemButton variant="default">
-                    Schedule Demo
-                  </SystemButton>
+                <Link href="/pricing">
+                  <MagneticHover strength={0.15}>
+                    <SystemButton variant="default" className="text-base px-10 py-4">
+                      View Pricing
+                    </SystemButton>
+                  </MagneticHover>
                 </Link>
               </div>
-            </motion.div>
-          </SystemPanel>
+            </SystemPanel>
+          </motion.div>
         </div>
       </section>
 

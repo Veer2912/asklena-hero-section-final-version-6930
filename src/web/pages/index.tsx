@@ -15,6 +15,7 @@ import {
   Activity,
   Cpu,
   Layers,
+  Sparkles,
 } from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
@@ -26,6 +27,8 @@ import {
   StatusIndicator,
   DataNode,
   HolographicText,
+  MagneticHover,
+  AuroraText,
 } from "../components/system/SystemComponents";
 
 const systemMetrics = [
@@ -40,36 +43,42 @@ const features = [
     title: "Voice Recognition",
     description: "Industry-leading ASR with 99.7% accuracy across 100+ languages and dialects.",
     metrics: { accuracy: "99.7%", languages: "127" },
+    color: "cyan",
   },
   {
     icon: Brain,
     title: "Neural Processing",
     description: "Advanced AI that understands context, intent, and nuance in real-time.",
     metrics: { models: "GPT-5", speed: "23ms" },
+    color: "violet",
   },
   {
     icon: Zap,
     title: "Edge Computing",
     description: "Sub-100ms latency with global edge deployment for instant response.",
     metrics: { nodes: "200+", latency: "<100ms" },
+    color: "amber",
   },
   {
     icon: Shield,
     title: "Zero-Trust Security",
     description: "SOC 2 Type II certified with end-to-end encryption.",
     metrics: { cert: "SOC 2", encryption: "AES-256" },
+    color: "emerald",
   },
   {
     icon: Globe,
     title: "Global Network",
     description: "200+ edge locations worldwide for consistent performance.",
     metrics: { regions: "200+", uptime: "99.99%" },
+    color: "cyan",
   },
   {
     icon: BarChart3,
     title: "Analytics Engine",
     description: "Deep insights into conversation patterns and behavior.",
     metrics: { realtime: "Yes", retention: "90d" },
+    color: "rose",
   },
 ];
 
@@ -108,15 +117,23 @@ const processSteps = [
   { num: "04", title: "Optimize", desc: "Continuous learning from real interactions" },
 ];
 
+const featureColors: Record<string, { bg: string; border: string; text: string }> = {
+  cyan: { bg: "bg-cyan-500/10", border: "border-cyan-500/20", text: "text-cyan-400" },
+  violet: { bg: "bg-violet-500/10", border: "border-violet-500/20", text: "text-violet-400" },
+  amber: { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-400" },
+  emerald: { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400" },
+  rose: { bg: "bg-rose-500/10", border: "border-rose-500/20", text: "text-rose-400" },
+};
+
 function Index() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#030305] text-white overflow-x-hidden">
-      {/* Background layers */}
-      <div className="fixed inset-0 system-grid opacity-40 pointer-events-none" />
+    <div ref={containerRef} className="min-h-screen bg-[#09090B] text-white overflow-x-hidden">
+      {/* Background layers - Refined */}
+      <div className="fixed inset-0 system-grid opacity-30 pointer-events-none" />
       <div className="fixed inset-0 bg-radial-top pointer-events-none" />
       <div className="fixed inset-0 bg-vignette pointer-events-none" />
       <div className="noise-overlay" />
@@ -134,12 +151,12 @@ function Index() {
           transition={{ duration: 0.8, delay: 0.5 }}
           className="absolute top-32 left-8 lg:left-16 z-20 hidden lg:block"
         >
-          <SystemPanel className="p-4 w-64">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-mono text-xs text-white/40 uppercase tracking-wider">System Status</span>
+          <SystemPanel className="p-5 w-64">
+            <div className="flex items-center gap-3 mb-4">
+              <StatusIndicator status="online" />
+              <span className="text-xs text-white/40 uppercase tracking-wider font-medium">System Status</span>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {systemMetrics.map((metric, i) => (
                 <motion.div 
                   key={metric.label}
@@ -148,8 +165,8 @@ function Index() {
                   transition={{ delay: 0.8 + i * 0.1 }}
                   className="flex items-center justify-between"
                 >
-                  <span className="font-mono text-xs text-white/50">{metric.label}</span>
-                  <span className="font-mono text-sm text-cyan-400">{metric.value}</span>
+                  <span className="text-sm text-white/50">{metric.label}</span>
+                  <span className="text-sm font-semibold text-cyan-400">{metric.value}</span>
                 </motion.div>
               ))}
             </div>
@@ -163,23 +180,26 @@ function Index() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="absolute top-40 right-8 lg:right-16 z-20 hidden lg:block"
         >
-          <SystemPanel className="p-4 w-56">
-            <div className="flex items-center gap-2 mb-3">
-              <Activity className="w-3 h-3 text-blue-400" />
-              <span className="font-mono text-xs text-white/40 uppercase tracking-wider">Live Activity</span>
+          <SystemPanel className="p-5 w-56">
+            <div className="flex items-center gap-2.5 mb-4">
+              <Activity className="w-4 h-4 text-violet-400" />
+              <span className="text-xs text-white/40 uppercase tracking-wider font-medium">Live Activity</span>
             </div>
             <div className="h-16 flex items-end gap-1">
               {[40, 65, 45, 80, 55, 70, 45, 60, 75, 50, 85, 60].map((h, i) => (
                 <motion.div
                   key={i}
-                  className="flex-1 bg-blue-500/40 rounded-t"
+                  className="flex-1 rounded-t-sm"
+                  style={{
+                    background: `linear-gradient(to top, rgba(0, 229, 255, 0.4), rgba(167, 139, 250, 0.3))`,
+                  }}
                   initial={{ height: 0 }}
                   animate={{ height: `${h}%` }}
-                  transition={{ duration: 0.5, delay: 0.8 + i * 0.05 }}
+                  transition={{ duration: 0.6, delay: 0.8 + i * 0.05 }}
                 />
               ))}
             </div>
-            <div className="mt-2 font-mono text-xs text-white/30">10.2M calls today</div>
+            <div className="mt-3 text-sm text-white/30">10.2M calls today</div>
           </SystemPanel>
         </motion.div>
 
@@ -191,12 +211,12 @@ function Index() {
           className="absolute bottom-32 left-8 lg:left-24 z-20 hidden lg:block"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
-              <Cpu className="w-5 h-5 text-violet-400" />
+            <div className="w-14 h-14 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
+              <Cpu className="w-6 h-6 text-violet-400" />
             </div>
             <div>
-              <div className="font-mono text-xs text-white/40">Neural Engine</div>
-              <div className="font-mono text-lg text-white">GPT-5 Turbo</div>
+              <div className="text-xs text-white/40 mb-1">Neural Engine</div>
+              <div className="text-xl font-semibold text-white">GPT-5 Turbo</div>
             </div>
           </div>
         </motion.div>
@@ -210,11 +230,11 @@ function Index() {
         >
           <div className="flex items-center gap-4">
             <div className="text-right">
-              <div className="font-mono text-xs text-white/40">Active Connections</div>
-              <div className="font-mono text-2xl text-cyan-400">24,847</div>
+              <div className="text-xs text-white/40 mb-1">Active Connections</div>
+              <div className="text-2xl font-bold text-glow-cyan">24,847</div>
             </div>
-            <div className="w-12 h-12 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
-              <Layers className="w-5 h-5 text-cyan-400" />
+            <div className="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+              <Layers className="w-6 h-6 text-cyan-400" />
             </div>
           </div>
         </motion.div>
@@ -237,11 +257,11 @@ function Index() {
                 transition={{ delay: 0.2 }}
                 className="mb-8"
               >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
+                <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08]">
                   <Terminal className="w-4 h-4 text-cyan-400" />
-                  <span className="font-mono text-sm text-white/50">asklena.os</span>
+                  <span className="text-sm text-white/50">asklena.os</span>
                   <ChevronRight className="w-3 h-3 text-white/30" />
-                  <span className="font-mono text-sm text-cyan-400">initialize</span>
+                  <span className="text-sm text-cyan-400">initialize</span>
                 </div>
               </motion.div>
 
@@ -250,7 +270,7 @@ function Index() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-6"
+                className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8"
               >
                 <span className="text-white">The Operating</span>
                 <br />
@@ -266,7 +286,7 @@ function Index() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="text-lg text-white/50 leading-relaxed mb-10 max-w-lg font-light"
+                className="text-lg text-white/50 leading-relaxed mb-10 max-w-lg"
               >
                 Deploy intelligent voice agents that understand, respond, and learn. 
                 Enterprise-grade AI at the speed of thought.
@@ -280,14 +300,18 @@ function Index() {
                 className="flex flex-wrap gap-4"
               >
                 <Link href="/signup">
-                  <SystemButton variant="primary" className="text-base px-6 py-3">
-                    <span>Initialize System</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </SystemButton>
+                  <MagneticHover strength={0.15}>
+                    <SystemButton variant="primary" className="text-base px-7 py-3.5">
+                      <span>Initialize System</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </SystemButton>
+                  </MagneticHover>
                 </Link>
-                <SystemButton variant="default" className="text-base px-6 py-3">
-                  <span>View Documentation</span>
-                </SystemButton>
+                <MagneticHover strength={0.15}>
+                  <SystemButton variant="default" className="text-base px-7 py-3.5">
+                    <span>View Documentation</span>
+                  </SystemButton>
+                </MagneticHover>
               </motion.div>
 
               {/* Quick stats row */}
@@ -295,7 +319,7 @@ function Index() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.8 }}
-                className="mt-12 flex items-center gap-8"
+                className="mt-14 flex items-center gap-8"
               >
                 <DataNode label="Accuracy" value="99.7%" trend="up" />
                 <div className="w-px h-10 bg-white/10" />
@@ -329,12 +353,12 @@ function Index() {
             transition={{ duration: 2, repeat: Infinity }}
             className="flex flex-col items-center gap-2"
           >
-            <span className="font-mono text-xs text-white/30">scroll</span>
-            <div className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1">
+            <span className="text-xs text-white/30 tracking-wider">scroll</span>
+            <div className="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-1.5">
               <motion.div
-                animate={{ y: [0, 12, 0] }}
+                animate={{ y: [0, 14, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="w-1 h-2 rounded-full bg-cyan-400/60"
+                className="w-1.5 h-2.5 rounded-full bg-gradient-to-b from-cyan-400 to-violet-400"
               />
             </div>
           </motion.div>
@@ -342,16 +366,16 @@ function Index() {
       </section>
 
       {/* ============ TRUSTED BY - NETWORK NODES ============ */}
-      <section className="relative py-24 overflow-hidden">
+      <section className="relative py-28 overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-14"
           >
-            <span className="font-mono text-xs text-white/30 uppercase tracking-widest">
-              // Network Partners
+            <span className="text-sm text-white/30 uppercase tracking-widest">
+              Trusted by leading teams
             </span>
           </motion.div>
 
@@ -370,11 +394,11 @@ function Index() {
                 transition={{ delay: i * 0.1 }}
                 className="relative group"
               >
-                <span className="text-2xl font-semibold text-white/15 group-hover:text-white/30 transition-colors cursor-default">
+                <span className="text-2xl font-semibold text-white/15 group-hover:text-white/30 transition-all duration-300 cursor-default">
                   {logo}
                 </span>
                 <motion.div
-                  className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute -bottom-2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
               </motion.div>
             ))}
@@ -389,42 +413,45 @@ function Index() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-16"
+            className="mb-20"
           >
-            <div className="flex items-center gap-4 mb-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/10" />
-              <span className="font-mono text-xs text-white/30 uppercase tracking-widest">
-                // System Capabilities
+            <div className="flex items-center gap-4 mb-6">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+              <span className="text-sm text-white/30 uppercase tracking-widest">
+                System Capabilities
               </span>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/10" />
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
             </div>
             <h2 className="text-4xl sm:text-5xl font-bold text-center">
-              <span className="text-white">Neural</span>{" "}
-              <span className="text-glow-blue">Architecture</span>
+              <span className="text-white">Neural </span>
+              <AuroraText className="text-4xl sm:text-5xl font-bold">Architecture</AuroraText>
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {features.map((feature, i) => (
-              <NeuralModule key={feature.title} delay={i * 0.1}>
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
-                    <feature.icon className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <StatusIndicator status="online" showPulse={false} />
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-4">{feature.description}</p>
-                <div className="flex gap-4 pt-4 border-t border-white/[0.04]">
-                  {Object.entries(feature.metrics).map(([key, val]) => (
-                    <div key={key} className="font-mono">
-                      <div className="text-[10px] text-white/30 uppercase">{key}</div>
-                      <div className="text-sm text-cyan-400/80">{val}</div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {features.map((feature, i) => {
+              const colors = featureColors[feature.color];
+              return (
+                <NeuralModule key={feature.title} delay={i * 0.1}>
+                  <div className="flex items-start justify-between mb-5">
+                    <div className={`w-14 h-14 rounded-xl ${colors.bg} border ${colors.border} flex items-center justify-center`}>
+                      <feature.icon className={`w-6 h-6 ${colors.text}`} />
                     </div>
-                  ))}
-                </div>
-              </NeuralModule>
-            ))}
+                    <StatusIndicator status="online" showPulse={false} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-3">{feature.title}</h3>
+                  <p className="text-sm text-white/50 leading-relaxed mb-5">{feature.description}</p>
+                  <div className="flex gap-5 pt-5 border-t border-white/[0.05]">
+                    {Object.entries(feature.metrics).map(([key, val]) => (
+                      <div key={key}>
+                        <div className="text-[11px] text-white/30 uppercase tracking-wider mb-1">{key}</div>
+                        <div className="text-sm font-medium text-cyan-400/90">{val}</div>
+                      </div>
+                    ))}
+                  </div>
+                </NeuralModule>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -438,20 +465,20 @@ function Index() {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <span className="font-mono text-xs text-white/30 uppercase tracking-widest mb-4 block">
-              // Initialization Protocol
+            <span className="text-sm text-white/30 uppercase tracking-widest mb-6 block">
+              Initialization Protocol
             </span>
             <h2 className="text-4xl sm:text-5xl font-bold">
-              <span className="text-white">System</span>{" "}
+              <span className="text-white">System </span>
               <span className="text-glow-violet">Deployment</span>
             </h2>
           </motion.div>
 
           <div className="relative">
             {/* Connection line */}
-            <div className="absolute left-[2.5rem] top-0 bottom-0 w-px bg-gradient-to-b from-blue-500/50 via-violet-500/30 to-transparent hidden md:block" />
+            <div className="absolute left-[2.75rem] top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/50 via-violet-500/30 to-transparent hidden md:block" />
             
-            <div className="space-y-8">
+            <div className="space-y-10">
               {processSteps.map((step, i) => (
                 <motion.div
                   key={step.num}
@@ -459,19 +486,16 @@ function Index() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
-                  className="flex items-start gap-6"
+                  className="flex items-start gap-8"
                 >
                   <div className="relative flex-shrink-0">
-                    <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/10 border border-white/[0.08] flex items-center justify-center">
-                      <span className="font-mono text-2xl font-bold text-white/80">{step.num}</span>
+                    <div className="w-22 h-22 rounded-2xl bg-gradient-to-br from-cyan-500/15 via-violet-500/10 to-rose-500/5 border border-white/[0.08] flex items-center justify-center">
+                      <span className="text-2xl font-bold text-white/80">{step.num}</span>
                     </div>
-                    {i < processSteps.length - 1 && (
-                      <div className="absolute top-full left-1/2 w-px h-8 bg-gradient-to-b from-white/10 to-transparent hidden md:block" />
-                    )}
                   </div>
-                  <div className="pt-4">
+                  <div className="pt-5">
                     <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
-                    <p className="text-white/50">{step.desc}</p>
+                    <p className="text-white/50 leading-relaxed">{step.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -487,14 +511,14 @@ function Index() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-20"
           >
-            <span className="font-mono text-xs text-white/30 uppercase tracking-widest mb-4 block">
-              // Access Tiers
+            <span className="text-sm text-white/30 uppercase tracking-widest mb-6 block">
+              Access Tiers
             </span>
             <h2 className="text-4xl sm:text-5xl font-bold">
-              <span className="text-white">System</span>{" "}
-              <span className="text-glow-blue">Access</span>
+              <span className="text-white">System </span>
+              <span className="text-glow-cyan">Access</span>
             </h2>
           </motion.div>
 
@@ -507,35 +531,35 @@ function Index() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
                 className={`relative neural-module p-8 ${
-                  plan.popular ? "border-blue-500/30 bg-blue-500/[0.03]" : ""
+                  plan.popular ? "border-cyan-500/30 bg-cyan-500/[0.02]" : ""
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+                  <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
                 )}
                 
                 <div className="flex items-center justify-between mb-6">
-                  <span className="font-mono text-xs text-white/30">{plan.tier}</span>
+                  <span className="text-xs text-white/30 tracking-wider">{plan.tier}</span>
                   {plan.popular && (
-                    <span className="px-2 py-1 rounded bg-blue-500/20 font-mono text-xs text-blue-400">
+                    <span className="px-3 py-1 rounded-lg bg-cyan-500/15 text-xs text-cyan-400 font-medium">
                       RECOMMENDED
                     </span>
                   )}
                 </div>
                 
-                <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                <div className="flex items-baseline gap-1 mb-6">
+                <h3 className="text-2xl font-bold text-white mb-3">{plan.name}</h3>
+                <div className="flex items-baseline gap-1 mb-8">
                   <span className="text-4xl font-bold text-white">{plan.price}</span>
                   {plan.price !== "Custom" && (
-                    <span className="font-mono text-sm text-white/40">/month</span>
+                    <span className="text-sm text-white/40">/month</span>
                   )}
                 </div>
                 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-4 mb-10">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded bg-cyan-500/20 flex items-center justify-center">
-                        <Check className="w-2.5 h-2.5 text-cyan-400" />
+                      <div className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center">
+                        <Check className="w-3 h-3 text-emerald-400" />
                       </div>
                       <span className="text-sm text-white/60">{feature}</span>
                     </li>
@@ -564,20 +588,20 @@ function Index() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
-            <SystemPanel className="p-12 md:p-16" glow>
+            <SystemPanel className="p-12 md:p-20" glow>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-8"
+                className="mb-10"
               >
-                <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/10 border border-white/[0.08] flex items-center justify-center mx-auto mb-6">
-                  <Terminal className="w-7 h-7 text-cyan-400" />
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/15 via-violet-500/10 to-rose-500/5 border border-white/[0.08] flex items-center justify-center mx-auto mb-8">
+                  <Sparkles className="w-9 h-9 text-cyan-400" />
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
                   Ready to Initialize?
                 </h2>
-                <p className="text-lg text-white/50 max-w-xl mx-auto">
+                <p className="text-lg text-white/50 max-w-xl mx-auto leading-relaxed">
                   Join thousands of companies already building the future with AskLena.
                   Start your journey in seconds.
                 </p>
@@ -585,15 +609,19 @@ function Index() {
               
               <div className="flex flex-wrap justify-center gap-4">
                 <Link href="/signup">
-                  <SystemButton variant="primary" className="text-base px-8 py-3">
-                    <span>Get Started Free</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </SystemButton>
+                  <MagneticHover strength={0.15}>
+                    <SystemButton variant="primary" className="text-base px-10 py-4">
+                      <span>Get Started Free</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </SystemButton>
+                  </MagneticHover>
                 </Link>
                 <Link href="/contact">
-                  <SystemButton variant="default" className="text-base px-8 py-3">
-                    Talk to Sales
-                  </SystemButton>
+                  <MagneticHover strength={0.15}>
+                    <SystemButton variant="default" className="text-base px-10 py-4">
+                      Talk to Sales
+                    </SystemButton>
+                  </MagneticHover>
                 </Link>
               </div>
             </SystemPanel>

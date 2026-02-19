@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { Mail, Lock, ArrowRight, Eye, EyeOff, Github, Terminal, Activity } from "lucide-react";
+import { Mail, Lock, ArrowRight, Eye, EyeOff, Github, Sparkles, Activity } from "lucide-react";
 import { SystemCore } from "../components/system/SystemCore";
 import { SystemPanel, SystemButton, StatusIndicator } from "../components/system/SystemComponents";
 
@@ -19,9 +19,9 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030305] text-white flex">
+    <div className="min-h-screen bg-[#09090B] text-white flex">
       {/* Background effects */}
-      <div className="fixed inset-0 system-grid opacity-30 pointer-events-none" />
+      <div className="fixed inset-0 system-grid opacity-20 pointer-events-none" />
       <div className="fixed inset-0 bg-vignette pointer-events-none" />
       <div className="noise-overlay" />
 
@@ -36,38 +36,38 @@ function Login() {
           {/* Logo */}
           <Link href="/">
             <motion.div
-              className="flex items-center gap-3 mb-12 cursor-pointer group"
+              className="flex items-center gap-3 mb-14 cursor-pointer group"
               whileHover={{ scale: 1.02 }}
             >
               <div className="relative">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center border border-blue-500/30">
-                  <Terminal className="w-5 h-5 text-white" />
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 via-cyan-600 to-violet-600 flex items-center justify-center border border-cyan-400/30">
+                  <Sparkles className="w-5 h-5 text-white" />
                 </div>
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-semibold tracking-tight text-white">AskLena</span>
-                <span className="text-[10px] font-mono text-white/30 uppercase tracking-widest">Voice OS</span>
+                <span className="text-[10px] text-white/30 uppercase tracking-widest">Voice OS</span>
               </div>
             </motion.div>
           </Link>
 
           {/* Terminal-style header */}
-          <SystemPanel className="mb-8 p-4">
+          <SystemPanel className="mb-10 p-4">
             <div className="flex items-center gap-3">
               <StatusIndicator status="online" />
-              <div className="font-mono text-sm">
+              <div className="text-sm">
                 <span className="text-white/40">user@asklena:</span>
                 <span className="text-cyan-400">~</span>
                 <span className="text-white/60">$ authenticate</span>
-                <span className="animate-pulse text-cyan-400">_</span>
+                <span className="animate-pulse text-cyan-400 ml-1">_</span>
               </div>
             </div>
           </SystemPanel>
 
           {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-white mb-2">System Access</h1>
-            <p className="font-mono text-sm text-white/50">
+          <div className="mb-10">
+            <h1 className="text-3xl font-bold text-white mb-3">System Access</h1>
+            <p className="text-sm text-white/50">
               Authenticate to access your dashboard
             </p>
           </div>
@@ -76,7 +76,7 @@ function Login() {
           <div className="grid grid-cols-2 gap-4 mb-8">
             <motion.button
               type="button"
-              className="flex items-center justify-center gap-3 px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.06] text-white/60 hover:bg-white/[0.06] hover:text-white transition-all font-mono text-sm"
+              className="flex items-center justify-center gap-3 px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white/60 hover:bg-white/[0.06] hover:text-white hover:border-white/[0.12] transition-all text-sm font-medium"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -90,7 +90,7 @@ function Login() {
             </motion.button>
             <motion.button
               type="button"
-              className="flex items-center justify-center gap-3 px-4 py-3 rounded-lg bg-white/[0.02] border border-white/[0.06] text-white/60 hover:bg-white/[0.06] hover:text-white transition-all font-mono text-sm"
+              className="flex items-center justify-center gap-3 px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white/60 hover:bg-white/[0.06] hover:text-white hover:border-white/[0.12] transition-all text-sm font-medium"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -102,15 +102,15 @@ function Login() {
           {/* Divider */}
           <div className="flex items-center gap-4 mb-8">
             <div className="flex-1 h-px bg-white/[0.06]" />
-            <span className="font-mono text-xs text-white/30">OR</span>
+            <span className="text-xs text-white/30">OR</span>
             <div className="flex-1 h-px bg-white/[0.06]" />
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-6">
             {/* Email */}
             <div>
-              <label htmlFor="email" className="block font-mono text-xs text-white/50 mb-2 uppercase tracking-wider">
+              <label htmlFor="email" className="block text-xs text-white/50 mb-2.5 uppercase tracking-wider">
                 Email
               </label>
               <div className="relative">
@@ -129,11 +129,11 @@ function Login() {
 
             {/* Password */}
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <label htmlFor="password" className="font-mono text-xs text-white/50 uppercase tracking-wider">
+              <div className="flex items-center justify-between mb-2.5">
+                <label htmlFor="password" className="text-xs text-white/50 uppercase tracking-wider">
                   Password
                 </label>
-                <a href="#" className="font-mono text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+                <a href="#" className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
                   Reset?
                 </a>
               </div>
@@ -180,7 +180,7 @@ function Login() {
           </form>
 
           {/* Sign up link */}
-          <p className="mt-8 text-center font-mono text-sm text-white/40">
+          <p className="mt-10 text-center text-sm text-white/40">
             No account?{" "}
             <Link href="/signup">
               <span className="text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer">
@@ -193,8 +193,8 @@ function Login() {
 
       {/* Right side - Visual */}
       <div className="hidden lg:flex flex-1 items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#030305]/90 z-10" />
-        <div className="absolute inset-0 bg-radial-core opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#09090B]/95 z-10" />
+        <div className="absolute inset-0 bg-radial-aurora opacity-50" />
         
         {/* Floating system panel */}
         <motion.div
@@ -203,19 +203,19 @@ function Login() {
           transition={{ delay: 0.5 }}
           className="absolute top-1/4 right-12 z-20"
         >
-          <SystemPanel className="p-4 w-48">
-            <div className="flex items-center gap-2 mb-3">
-              <Activity className="w-3 h-3 text-cyan-400" />
-              <span className="font-mono text-xs text-white/40">System Status</span>
+          <SystemPanel className="p-5 w-52">
+            <div className="flex items-center gap-2.5 mb-4">
+              <Activity className="w-4 h-4 text-cyan-400" />
+              <span className="text-xs text-white/40">System Status</span>
             </div>
-            <div className="space-y-2">
-              <div className="flex justify-between font-mono text-xs">
+            <div className="space-y-3">
+              <div className="flex justify-between text-sm">
                 <span className="text-white/40">API</span>
-                <span className="text-emerald-400">Online</span>
+                <span className="text-emerald-400 font-medium">Online</span>
               </div>
-              <div className="flex justify-between font-mono text-xs">
+              <div className="flex justify-between text-sm">
                 <span className="text-white/40">Auth</span>
-                <span className="text-emerald-400">Ready</span>
+                <span className="text-emerald-400 font-medium">Ready</span>
               </div>
             </div>
           </SystemPanel>
