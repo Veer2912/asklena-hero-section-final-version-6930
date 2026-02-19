@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Link } from "wouter";
 import { useRef } from "react";
 import {
@@ -8,15 +8,18 @@ import {
   Shield,
   Globe,
   BarChart3,
-  ChevronRight,
   ArrowRight,
-  Check,
   Sparkles,
 } from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { HeroOrb } from "../components/hero-orb";
 import { IntegrationsSection } from "../components/integrations-section";
+import { NeuralConstellation } from "../components/neural-constellation";
+import { AnimatedPipeline } from "../components/animated-pipeline";
+import { Pricing3DCards } from "../components/pricing-3d-cards";
+import { FloatingLogoCloud } from "../components/floating-logo-cloud";
+import { AutoCyclingCards } from "../components/auto-cycling-cards";
 
 const systemMetrics = [
   { label: "Accuracy", value: "99.7%" },
@@ -191,29 +194,43 @@ function Index() {
               variants={staggerContainer}
               className="relative z-10"
             >
-              {/* Status badge */}
-              <motion.div variants={fadeInUp} className="mb-8">
-                <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08]">
-                  <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-sm text-white/50">System Online</span>
-                  <ChevronRight className="w-3 h-3 text-white/30" />
-                  <span className="text-sm text-sky-400">Ready</span>
-                </div>
-              </motion.div>
-
-              {/* Main headline */}
+              {/* Main headline with animated gradient */}
               <motion.h1
                 variants={fadeInUp}
                 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8"
               >
-                <span className="text-white">The Operating</span>
+                <motion.span 
+                  className="text-white inline-block"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  The Operating
+                </motion.span>
                 <br />
-                <span className="text-white">System for</span>
+                <motion.span 
+                  className="text-white inline-block"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                >
+                  System for
+                </motion.span>
                 <br />
-                <span className="text-sky-400">Voice Intelligence</span>
+                <motion.span 
+                  className="text-sky-400 inline-block"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  style={{
+                    textShadow: "0 0 40px rgba(14,165,233,0.5)",
+                  }}
+                >
+                  Voice Intelligence
+                </motion.span>
               </motion.h1>
 
-              {/* Description */}
+              {/* Description with letter animation */}
               <motion.p
                 variants={fadeInUp}
                 className="text-lg text-white/50 leading-relaxed mb-10 max-w-lg"
@@ -222,16 +239,22 @@ function Index() {
                 Enterprise-grade AI at the speed of thought.
               </motion.p>
 
-              {/* CTAs */}
+              {/* CTAs with enhanced hover effects */}
               <motion.div variants={fadeInUp} className="flex flex-wrap gap-4 mb-14">
                 <Link href="/signup">
                   <motion.button
-                    className="system-button system-button-primary text-base px-8 py-4"
+                    className="system-button system-button-primary text-base px-8 py-4 relative overflow-hidden group"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <span>Get Started</span>
-                    <ArrowRight className="w-4 h-4" />
+                    {/* Shine effect */}
+                    <motion.div
+                      className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                      animate={{ x: ["-100%", "200%"] }}
+                      transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                    />
+                    <span className="relative">Get Started</span>
+                    <ArrowRight className="w-4 h-4 relative" />
                   </motion.button>
                 </Link>
                 <Link href="/product">
@@ -245,16 +268,36 @@ function Index() {
                 </Link>
               </motion.div>
 
-              {/* Stats row - FIXED LAYOUT */}
+              {/* Stats row with counting animation */}
               <motion.div
                 variants={fadeInUp}
                 className="grid grid-cols-3 gap-4 max-w-md"
               >
-                {systemMetrics.map((metric) => (
-                  <div key={metric.label} className="stat-card">
-                    <span className="stat-value">{metric.value}</span>
+                {systemMetrics.map((metric, i) => (
+                  <motion.div 
+                    key={metric.label} 
+                    className="stat-card group"
+                    whileHover={{ 
+                      scale: 1.05, 
+                      borderColor: "rgba(14,165,233,0.5)",
+                    }}
+                    transition={{ type: "spring", stiffness: 400 }}
+                  >
+                    <motion.span 
+                      className="stat-value"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 0.8 + i * 0.1 }}
+                    >
+                      {metric.value}
+                    </motion.span>
                     <span className="stat-label">{metric.label}</span>
-                  </div>
+                    
+                    {/* Hover glow */}
+                    <motion.div
+                      className="absolute inset-0 rounded-xl bg-sky-500/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                    />
+                  </motion.div>
                 ))}
               </motion.div>
             </motion.div>
@@ -295,7 +338,7 @@ function Index() {
         </motion.div>
       </section>
 
-      {/* ============ TRUSTED BY ============ */}
+      {/* ============ TRUSTED BY - Enhanced with FloatingLogoCloud ============ */}
       <section className="relative py-24 border-t border-white/[0.05] overflow-hidden">
         {/* Animated background line */}
         <motion.div
@@ -321,137 +364,59 @@ function Index() {
             </span>
           </motion.div>
 
-          {/* Infinite scroll container */}
-          <div className="relative overflow-hidden">
-            <motion.div
-              className="flex gap-x-16 items-center"
-              animate={{
-                x: [0, -800],
-              }}
-              transition={{
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            >
-              {[...trustedLogos, ...trustedLogos, ...trustedLogos].map((logo, i) => (
-                <motion.div
-                  key={`${logo}-${i}`}
-                  className="group cursor-default flex-shrink-0"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <span className="text-2xl font-semibold text-white/20 group-hover:text-sky-400/60 transition-all duration-300">
-                    {logo}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+          <FloatingLogoCloud logos={trustedLogos} />
         </div>
       </section>
 
-      {/* ============ FEATURES ============ */}
-      <section className="relative py-32" id="features">
-        {/* Animated background particles */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(8)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 rounded-full bg-sky-400/30"
-              style={{
-                left: `${10 + i * 12}%`,
-                top: `${20 + (i % 3) * 30}%`,
-              }}
-              animate={{
-                y: [0, -30, 0],
-                opacity: [0.2, 0.6, 0.2],
-              }}
-              transition={{
-                duration: 4 + i * 0.5,
-                repeat: Infinity,
-                delay: i * 0.3,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="max-w-6xl mx-auto px-6">
+      {/* ============ AUTO CYCLING CARDS - New section ============ */}
+      <section className="relative py-24 border-t border-white/[0.05]">
+        <div className="max-w-5xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-20"
+            className="text-center mb-16"
+          >
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
+              Powering Innovation
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-bold text-white">
+              Real-Time Impact
+            </h2>
+          </motion.div>
+
+          <AutoCyclingCards />
+        </div>
+      </section>
+
+      {/* ============ FEATURES - Neural Constellation Layout ============ */}
+      <section className="relative py-32 border-t border-white/[0.05]" id="features">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-8"
           >
             <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               Capabilities
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-4">
               <span className="text-white">Built for </span>
               <span className="text-sky-400">Enterprise</span>
             </h2>
+            <p className="text-white/40 max-w-xl mx-auto">
+              A living neural network of features working together to power your voice AI infrastructure
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, i) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                whileHover={{ y: -8 }}
-                className="neural-module group"
-              >
-                {/* Icon with glow animation */}
-                <motion.div 
-                  className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5 relative"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  <feature.icon className="w-5 h-5 text-sky-400" />
-                  <motion.div
-                    className="absolute inset-0 rounded-xl bg-sky-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  />
-                </motion.div>
-                
-                {/* Content */}
-                <h3 className="text-lg font-semibold text-white mb-3">{feature.title}</h3>
-                <p className="text-sm text-white/50 leading-relaxed mb-5">{feature.description}</p>
-                
-                {/* Stats - FIXED LAYOUT */}
-                <div className="flex gap-6 pt-5 border-t border-white/[0.05]">
-                  {feature.stats.map((stat) => (
-                    <div key={stat.label} className="flex flex-col gap-1">
-                      <span className="text-[11px] text-white/30 uppercase tracking-wider">{stat.label}</span>
-                      <span className="text-sm font-medium text-sky-400">{stat.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <NeuralConstellation features={features} />
         </div>
       </section>
 
-      {/* ============ HOW IT WORKS ============ */}
+      {/* ============ HOW IT WORKS - Animated Pipeline ============ */}
       <section className="relative py-32 border-t border-white/[0.05] overflow-hidden">
-        {/* Animated background */}
-        <div className="absolute inset-0 pointer-events-none">
-          <motion.div
-            className="absolute w-[500px] h-[500px] rounded-full opacity-10"
-            style={{
-              background: "radial-gradient(circle, rgba(14,165,233,0.5) 0%, transparent 60%)",
-              left: "-10%",
-              top: "20%",
-            }}
-            animate={{
-              scale: [1, 1.2, 1],
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -461,72 +426,20 @@ function Index() {
             <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               How It Works
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
               Four Steps to Deploy
             </h2>
+            <p className="text-white/40 max-w-xl mx-auto">
+              Watch your voice AI come alive as data flows through each stage of the pipeline
+            </p>
           </motion.div>
 
-          <div className="relative">
-            {/* Animated vertical line */}
-            <motion.div 
-              className="absolute left-6 top-0 bottom-0 w-px hidden md:block overflow-hidden"
-              style={{ background: "linear-gradient(to bottom, rgba(14,165,233,0.5), rgba(14,165,233,0.1), transparent)" }}
-            >
-              <motion.div
-                className="absolute w-full h-20 bg-gradient-to-b from-transparent via-sky-400 to-transparent"
-                animate={{ y: ["-100%", "500%"] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              />
-            </motion.div>
-            
-            <div className="space-y-12">
-              {processSteps.map((step, i) => (
-                <motion.div
-                  key={step.num}
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  whileHover={{ x: 10 }}
-                  className="flex items-start gap-8 md:pl-4 group"
-                >
-                  {/* Number badge with animation */}
-                  <motion.div 
-                    className="flex-shrink-0 w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center relative"
-                    whileHover={{ scale: 1.1 }}
-                  >
-                    <span className="text-lg font-bold text-sky-400">{step.num}</span>
-                    <motion.div
-                      className="absolute inset-0 rounded-xl bg-sky-500/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-                  </motion.div>
-                  
-                  {/* Content */}
-                  <div className="pt-2">
-                    <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-sky-400 transition-colors">{step.title}</h3>
-                    <p className="text-white/50 leading-relaxed">{step.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+          <AnimatedPipeline steps={processSteps} />
         </div>
       </section>
 
-      {/* ============ PRICING ============ */}
-      <section className="relative py-32 overflow-hidden">
-        {/* Animated background glow */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 pointer-events-none"
-          style={{
-            background: "radial-gradient(circle, rgba(14,165,233,0.3) 0%, transparent 60%)",
-          }}
-          animate={{
-            scale: [1, 1.2, 1],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-
+      {/* ============ PRICING - 3D Cards ============ */}
+      <section className="relative py-32 border-t border-white/[0.05] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -537,114 +450,79 @@ function Index() {
             <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               Pricing
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white">
+            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
               Choose Your Plan
             </h2>
+            <p className="text-white/40 max-w-xl mx-auto">
+              Scale your voice AI from prototype to production with transparent pricing
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {pricingPlans.map((plan, i) => (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                className={`relative neural-module group ${
-                  plan.popular ? "border-sky-500/40 bg-sky-500/[0.03]" : ""
-                }`}
-              >
-                {plan.popular && (
-                  <>
-                    <motion.div 
-                      className="absolute -top-px left-0 right-0 h-px"
-                      style={{ background: "linear-gradient(90deg, transparent, #0EA5E9, transparent)" }}
-                      animate={{ opacity: [0.5, 1, 0.5] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                    <motion.div
-                      className="absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{
-                        background: "linear-gradient(135deg, rgba(14,165,233,0.1) 0%, transparent 50%, rgba(14,165,233,0.1) 100%)",
-                      }}
-                    />
-                  </>
-                )}
-                
-                {/* Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-white">{plan.name}</h3>
-                  {plan.popular && (
-                    <motion.span 
-                      className="px-3 py-1 rounded-lg bg-sky-500/15 text-xs text-sky-400 font-medium uppercase tracking-wider"
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    >
-                      Popular
-                    </motion.span>
-                  )}
-                </div>
-                
-                {/* Price */}
-                <div className="flex items-baseline gap-1 mb-8">
-                  <span className="text-4xl font-bold text-white">{plan.price}</span>
-                  {plan.period && (
-                    <span className="text-sm text-white/40">{plan.period}</span>
-                  )}
-                </div>
-                
-                {/* Features */}
-                <ul className="space-y-4 mb-8">
-                  {plan.features.map((feature, featureIndex) => (
-                    <motion.li 
-                      key={feature} 
-                      className="flex items-center gap-3"
-                      initial={{ opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 + featureIndex * 0.05 }}
-                    >
-                      <div className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                        <Check className="w-3 h-3 text-emerald-400" />
-                      </div>
-                      <span className="text-sm text-white/60">{feature}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-                
-                {/* CTA */}
-                <Link href={plan.price === "Custom" ? "/contact" : "/signup"}>
-                  <motion.button
-                    className={`w-full ${plan.popular ? "system-button system-button-primary" : "system-button"} justify-center`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    {plan.price === "Custom" ? "Contact Sales" : "Get Started"}
-                  </motion.button>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+          <Pricing3DCards plans={pricingPlans} />
         </div>
       </section>
 
       {/* ============ INTEGRATIONS SECTION ============ */}
       <IntegrationsSection />
 
-      {/* ============ CTA SECTION ============ */}
+      {/* ============ CTA SECTION - Enhanced ============ */}
       <section className="relative py-32">
+        {/* Background particles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {[...Array(20)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 rounded-full bg-sky-400/30"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -50, 0],
+                opacity: [0.2, 0.8, 0.2],
+              }}
+              transition={{
+                duration: 5 + Math.random() * 3,
+                repeat: Infinity,
+                delay: Math.random() * 3,
+              }}
+            />
+          ))}
+        </div>
+
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="system-panel p-12 md:p-16"
+            className="relative system-panel p-12 md:p-16 overflow-hidden"
           >
-            {/* Icon */}
-            <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-8">
+            {/* Animated border glow */}
+            <motion.div
+              className="absolute inset-0 rounded-2xl"
+              style={{
+                background: "linear-gradient(90deg, transparent, rgba(14,165,233,0.3), transparent)",
+                backgroundSize: "200% 100%",
+              }}
+              animate={{
+                backgroundPosition: ["200% 0", "-200% 0"],
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            />
+
+            {/* Icon with pulse */}
+            <motion.div 
+              className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-8 relative"
+              animate={{
+                boxShadow: [
+                  "0 0 0 0 rgba(14,165,233,0.4)",
+                  "0 0 0 20px rgba(14,165,233,0)",
+                ],
+              }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
               <Sparkles className="w-7 h-7 text-sky-400" />
-            </div>
+            </motion.div>
             
             {/* Content */}
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
@@ -658,12 +536,17 @@ function Index() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/signup">
                 <motion.button
-                  className="system-button system-button-primary text-base px-10 py-4"
+                  className="system-button system-button-primary text-base px-10 py-4 relative overflow-hidden"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <span>Start Free Trial</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <motion.div
+                    className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                    animate={{ x: ["-100%", "200%"] }}
+                    transition={{ duration: 2, repeat: Infinity, repeatDelay: 2 }}
+                  />
+                  <span className="relative">Start Free Trial</span>
+                  <ArrowRight className="w-4 h-4 relative" />
                 </motion.button>
               </Link>
               <Link href="/contact">

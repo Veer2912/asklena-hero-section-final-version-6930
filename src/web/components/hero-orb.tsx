@@ -1,5 +1,155 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// Mini UI panel component for floating data displays
+const MiniPanel = ({ 
+  x, y, title, children, delay 
+}: { 
+  x: number; 
+  y: number; 
+  title: string; 
+  children: React.ReactNode; 
+  delay: number;
+}) => {
+  return (
+    <motion.div
+      className="absolute"
+      style={{ 
+        left: `calc(50% + ${x}px)`, 
+        top: `calc(50% + ${y}px)`,
+      }}
+      initial={{ opacity: 0, scale: 0.8, y: 10 }}
+      animate={{ 
+        opacity: [0.6, 0.9, 0.6],
+        y: [0, -8, 0],
+        scale: 1,
+      }}
+      transition={{
+        opacity: { duration: 5, repeat: Infinity, delay },
+        y: { duration: 4, repeat: Infinity, delay },
+        scale: { duration: 0.5, delay: delay * 0.5 },
+      }}
+    >
+      <div className="relative bg-black/80 border border-sky-500/30 rounded-lg backdrop-blur-md overflow-hidden min-w-[120px]">
+        {/* Header */}
+        <div className="px-3 py-1.5 bg-sky-500/10 border-b border-sky-500/20">
+          <span className="text-[10px] text-sky-400 uppercase tracking-wider font-medium">{title}</span>
+        </div>
+        {/* Content */}
+        <div className="p-2.5">
+          {children}
+        </div>
+        {/* Corner accent */}
+        <motion.div
+          className="absolute top-0 right-0 w-2 h-2"
+          style={{
+            background: "linear-gradient(135deg, transparent 50%, rgba(14,165,233,0.5) 50%)",
+          }}
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        />
+      </div>
+    </motion.div>
+  );
+};
+
+// Waveform visualization component
+const Waveform = () => {
+  const [bars, setBars] = useState<number[]>([]);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBars(Array.from({ length: 12 }, () => Math.random() * 100));
+    }, 150);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="flex items-end gap-0.5 h-8">
+      {bars.map((height, i) => (
+        <motion.div
+          key={i}
+          className="w-1.5 bg-sky-400/60 rounded-full"
+          animate={{ height: `${Math.max(15, height)}%` }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
+        />
+      ))}
+    </div>
+  );
+};
+
+// Live counter component
+const LiveCounter = ({ value, label }: { value: number; label: string }) => {
+  const [current, setCurrent] = useState(value);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrent(prev => prev + Math.floor(Math.random() * 3));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="text-center">
+      <motion.span 
+        className="text-lg font-bold text-sky-400 block"
+        key={current}
+        initial={{ y: -10, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.2 }}
+      >
+        {current.toLocaleString()}
+      </motion.span>
+      <span className="text-[9px] text-white/40 uppercase tracking-wider">{label}</span>
+    </div>
+  );
+};
+
+// Mini chart component
+const MiniChart = () => {
+  const [points, setPoints] = useState<number[]>([50, 60, 45, 70, 55, 80, 65]);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPoints(prev => {
+        const newPoints = [...prev.slice(1), 30 + Math.random() * 60];
+        return newPoints;
+      });
+    }, 800);
+    return () => clearInterval(interval);
+  }, []);
+
+  const pathD = points.map((p, i) => 
+    `${i === 0 ? 'M' : 'L'} ${i * 14} ${50 - p * 0.4}`
+  ).join(' ');
+
+  return (
+    <svg className="w-full h-6" viewBox="0 0 84 20" preserveAspectRatio="none">
+      <motion.path
+        d={pathD}
+        fill="none"
+        stroke="#0EA5E9"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.3 }}
+      />
+      {/* Glow */}
+      <motion.path
+        d={pathD}
+        fill="none"
+        stroke="#0EA5E9"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={0.2}
+        filter="blur(2px)"
+      />
+    </svg>
+  );
+};
 
 export const HeroOrb = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -295,35 +445,68 @@ export const HeroOrb = () => {
         ))}
       </svg>
 
-      {/* Floating data nodes */}
-      {[
-        { x: -170, y: -100, label: "99.7%" },
-        { x: 170, y: -80, label: "<23ms" },
-        { x: -160, y: 110, label: "127 langs" },
-        { x: 160, y: 100, label: "200+ nodes" },
-      ].map((node, i) => (
-        <motion.div
-          key={i}
-          className="absolute px-3 py-1.5 rounded-lg bg-black/60 border border-sky-500/30 backdrop-blur-sm"
-          style={{ 
-            left: `calc(50% + ${node.x}px)`, 
-            top: `calc(50% + ${node.y}px)`,
-          }}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ 
-            opacity: [0.5, 0.9, 0.5],
-            y: [0, -5, 0],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            delay: i * 0.7,
-            ease: "easeInOut",
-          }}
-        >
-          <span className="text-xs font-medium text-sky-400">{node.label}</span>
-        </motion.div>
-      ))}
+      {/* Floating Mini UI Panels */}
+      <div className="hidden lg:block">
+        {/* Voice Activity Panel */}
+        <MiniPanel x={-230} y={-120} title="Voice Activity" delay={0}>
+          <Waveform />
+        </MiniPanel>
+
+        {/* Live Requests Panel */}
+        <MiniPanel x={210} y={-100} title="Live Requests" delay={0.5}>
+          <LiveCounter value={12847} label="today" />
+        </MiniPanel>
+
+        {/* Response Time Panel */}
+        <MiniPanel x={-210} y={100} title="Response Time" delay={1}>
+          <MiniChart />
+        </MiniPanel>
+
+        {/* System Health Panel */}
+        <MiniPanel x={220} y={80} title="System Health" delay={1.5}>
+          <div className="flex items-center gap-2">
+            <motion.div 
+              className="w-3 h-3 rounded-full bg-emerald-400"
+              animate={{ scale: [1, 1.2, 1], opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              style={{ boxShadow: "0 0 10px rgba(52,211,153,0.5)" }}
+            />
+            <span className="text-xs text-emerald-400 font-medium">All Systems Operational</span>
+          </div>
+        </MiniPanel>
+      </div>
+
+      {/* Simple floating data nodes for mobile/tablet */}
+      <div className="lg:hidden">
+        {[
+          { x: -130, y: -80, label: "99.7%" },
+          { x: 130, y: -60, label: "<23ms" },
+          { x: -120, y: 80, label: "127 langs" },
+          { x: 120, y: 70, label: "200+ nodes" },
+        ].map((node, i) => (
+          <motion.div
+            key={i}
+            className="absolute px-3 py-1.5 rounded-lg bg-black/60 border border-sky-500/30 backdrop-blur-sm"
+            style={{ 
+              left: `calc(50% + ${node.x}px)`, 
+              top: `calc(50% + ${node.y}px)`,
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ 
+              opacity: [0.5, 0.9, 0.5],
+              y: [0, -5, 0],
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              delay: i * 0.7,
+              ease: "easeInOut",
+            }}
+          >
+            <span className="text-xs font-medium text-sky-400">{node.label}</span>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };
