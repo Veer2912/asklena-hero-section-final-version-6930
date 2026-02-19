@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sparkles } from "lucide-react";
-import { StatusIndicator } from "./system/SystemComponents";
 
 const navLinks = [
   { href: "/product", label: "Product" },
@@ -40,9 +39,9 @@ export const Navbar = () => {
         }`}
       >
         <nav
-          className={`max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between transition-all duration-500 rounded-2xl ${
+          className={`max-w-5xl mx-auto px-6 py-3.5 flex items-center justify-between transition-all duration-500 rounded-2xl ${
             scrolled
-              ? "bg-[#09090B]/90 backdrop-blur-2xl border border-white/[0.08] shadow-2xl shadow-black/30"
+              ? "bg-black/80 backdrop-blur-2xl border border-white/[0.08] shadow-2xl shadow-black/30"
               : "bg-transparent"
           }`}
         >
@@ -54,11 +53,11 @@ export const Navbar = () => {
               whileTap={{ scale: 0.98 }}
             >
               <div className="relative">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-cyan-600 to-violet-600 flex items-center justify-center border border-cyan-400/30">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center border border-indigo-400/30">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
                 <motion.div
-                  className="absolute -inset-1.5 rounded-xl bg-cyan-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute -inset-1.5 rounded-xl bg-indigo-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
               </div>
               <div className="flex flex-col">
@@ -79,7 +78,7 @@ export const Navbar = () => {
                 <motion.span
                   className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     location === link.href
-                      ? "text-cyan-400 bg-cyan-500/10"
+                      ? "text-indigo-400 bg-indigo-500/10"
                       : "text-white/50 hover:text-white hover:bg-white/[0.05]"
                   }`}
                   whileHover={{ scale: 1.02 }}
@@ -92,11 +91,7 @@ export const Navbar = () => {
           </div>
 
           {/* Right section */}
-          <div className="hidden md:flex items-center gap-5">
-            <StatusIndicator status="online" label="System Active" />
-            
-            <div className="w-px h-6 bg-white/10" />
-            
+          <div className="hidden md:flex items-center gap-4">
             <Link href="/login">
               <motion.span
                 className="px-4 py-2 text-sm text-white/60 hover:text-white transition-colors cursor-pointer"
@@ -113,10 +108,7 @@ export const Navbar = () => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <span className="relative z-10">Initialize</span>
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                <span>Get Started</span>
               </motion.button>
             </Link>
           </div>
@@ -151,7 +143,7 @@ export const Navbar = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-20 left-4 right-4 p-6 rounded-2xl bg-[#111113]/98 border border-white/[0.08] backdrop-blur-2xl"
+              className="absolute top-20 left-4 right-4 p-6 rounded-2xl bg-[#0a0a0a]/98 border border-white/[0.08] backdrop-blur-2xl"
             >
               <div className="flex flex-col gap-2">
                 {navLinks.map((link, i) => (
@@ -165,7 +157,7 @@ export const Navbar = () => {
                       <span
                         className={`block px-4 py-3.5 rounded-xl text-sm transition-colors ${
                           location === link.href
-                            ? "text-cyan-400 bg-cyan-500/10"
+                            ? "text-indigo-400 bg-indigo-500/10"
                             : "text-white/60 hover:text-white hover:bg-white/[0.05]"
                         }`}
                       >
@@ -188,7 +180,7 @@ export const Navbar = () => {
                     className="w-full mt-3 system-button system-button-primary justify-center"
                     whileTap={{ scale: 0.98 }}
                   >
-                    Initialize System
+                    Get Started
                   </motion.button>
                 </Link>
               </div>
