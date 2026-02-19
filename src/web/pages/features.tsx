@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import { Link } from "wouter";
+import { useRef, useState, useEffect, MouseEvent } from "react";
 import {
   Mic,
   Brain,
@@ -19,11 +20,13 @@ import {
 } from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import { FloatingParticles, GradientBlobs, AnimatedGrid, ShimmerButton } from "../components/animated-elements";
 
 const featureCategories = [
   {
     title: "Voice Processing",
     icon: Mic,
+    color: "#0EA5E9",
     features: [
       {
         icon: Mic,
@@ -57,6 +60,7 @@ const featureCategories = [
   {
     title: "AI Intelligence",
     icon: Brain,
+    color: "#8B5CF6",
     features: [
       {
         icon: Brain,
@@ -90,6 +94,7 @@ const featureCategories = [
   {
     title: "Enterprise",
     icon: Shield,
+    color: "#10B981",
     features: [
       {
         icon: Shield,
@@ -123,6 +128,7 @@ const featureCategories = [
   {
     title: "Analytics",
     icon: BarChart3,
+    color: "#F59E0B",
     features: [
       {
         icon: BarChart3,
@@ -162,43 +168,465 @@ const additionalFeatures = [
   "Version control", "Custom models", "API rate controls",
 ];
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+// Neural Network Feature Visualization
+const FeatureNetwork = ({ category, categoryIndex }: { category: typeof featureCategories[0]; categoryIndex: number }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.3 });
+  const [activeFeature, setActiveFeature] = useState<number | null>(null);
+  const [pulsingLine, setPulsingLine] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    const interval = setInterval(() => {
+      setPulsingLine((prev) => (prev + 1) % 3);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, [isInView]);
+
+  const CategoryIcon = category.icon;
+
+  return (
+    <div ref={containerRef} className="relative">
+      {/* Background glow */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : {}}
+      >
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[400px] rounded-full blur-3xl"
+          style={{ background: `radial-gradient(circle, ${category.color}10 0%, transparent 60%)` }}
+        />
+      </motion.div>
+
+      {/* Category header with orbital animation */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={isInView ? { opacity: 1, y: 0 } : {}}
+        className="mb-12"
+      >
+        <div className="flex items-center gap-4">
+          <motion.div
+            className="relative w-14 h-14 rounded-xl flex items-center justify-center border"
+            style={{
+              backgroundColor: `${category.color}15`,
+              borderColor: `${category.color}30`,
+            }}
+            animate={{
+              boxShadow: [
+                `0 0 0px ${category.color}00`,
+                `0 0 25px ${category.color}40`,
+                `0 0 0px ${category.color}00`,
+              ],
+            }}
+            transition={{ duration: 3, repeat: Infinity }}
+          >
+            <CategoryIcon className="w-6 h-6" style={{ color: category.color }} />
+            
+            {/* Orbiting dots */}
+            <motion.div
+              className="absolute inset-0"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            >
+              {[0, 120, 240].map((angle) => (
+                <motion.div
+                  key={angle}
+                  className="absolute w-1.5 h-1.5 rounded-full"
+                  style={{
+                    backgroundColor: category.color,
+                    top: "50%",
+                    left: "50%",
+                    transform: `rotate(${angle}deg) translateX(32px) translateY(-50%)`,
+                    boxShadow: `0 0 8px ${category.color}`,
+                  }}
+                />
+              ))}
+            </motion.div>
+          </motion.div>
+          <span
+            className="text-sm uppercase tracking-widest font-medium"
+            style={{ color: `${category.color}CC` }}
+          >
+            {category.title}
+          </span>
+        </div>
+      </motion.div>
+
+      {/* Features grid with connection lines */}
+      <div className="relative">
+        {/* Connection lines SVG */}
+        <svg className="absolute inset-0 w-full h-full pointer-events-none hidden md:block">
+          <defs>
+            <linearGradient id={`gradient-${categoryIndex}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor={category.color} stopOpacity="0" />
+              <stop offset="50%" stopColor={category.color} stopOpacity="0.4" />
+              <stop offset="100%" stopColor={category.color} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {isInView && [0, 1].map((lineIndex) => {
+            const startX = 33.3 * (lineIndex + 0.5);
+            const endX = 33.3 * (lineIndex + 1.5);
+
+            return (
+              <g key={lineIndex}>
+                <motion.line
+                  x1={`${startX}%`}
+                  y1="50%"
+                  x2={`${endX}%`}
+                  y2="50%"
+                  stroke={`url(#gradient-${categoryIndex})`}
+                  strokeWidth="1"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.8, delay: lineIndex * 0.2 }}
+                />
+
+                {/* Traveling pulse */}
+                {pulsingLine === lineIndex && (
+                  <motion.circle
+                    r="4"
+                    fill={category.color}
+                    filter="url(#glow)"
+                    initial={{
+                      cx: `${startX}%`,
+                      cy: "50%",
+                      opacity: 0,
+                    }}
+                    animate={{
+                      cx: [`${startX}%`, `${endX}%`],
+                      opacity: [0, 1, 1, 0],
+                    }}
+                    transition={{
+                      duration: 1,
+                      ease: "easeInOut",
+                    }}
+                  />
+                )}
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Feature cards */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {category.features.map((feature, i) => {
+            const FeatureIcon = feature.icon;
+            const isActive = activeFeature === i;
+
+            return (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: i * 0.15, duration: 0.5 }}
+                onMouseEnter={() => setActiveFeature(i)}
+                onMouseLeave={() => setActiveFeature(null)}
+                className="relative"
+              >
+                <motion.div
+                  className={`relative p-6 rounded-2xl border backdrop-blur-sm transition-all duration-300 ${
+                    isActive
+                      ? "bg-white/[0.05] border-white/20"
+                      : "bg-white/[0.02] border-white/10"
+                  }`}
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  style={{
+                    borderColor: isActive ? `${category.color}50` : undefined,
+                  }}
+                >
+                  {/* Top accent line */}
+                  {isActive && (
+                    <motion.div
+                      className="absolute -top-px left-1/4 right-1/4 h-px"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${category.color}, transparent)`,
+                      }}
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
+
+                  {/* Icon with pulse rings on hover */}
+                  <div className="relative mb-5">
+                    <motion.div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center border"
+                      style={{
+                        backgroundColor: `${category.color}15`,
+                        borderColor: `${category.color}30`,
+                      }}
+                      animate={isActive ? {
+                        boxShadow: [
+                          `0 0 0px ${category.color}00`,
+                          `0 0 20px ${category.color}50`,
+                          `0 0 0px ${category.color}00`,
+                        ],
+                      } : {}}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      <FeatureIcon className="w-5 h-5" style={{ color: category.color }} />
+                    </motion.div>
+
+                    {/* Pulse rings */}
+                    {isActive && [0, 1].map((ring) => (
+                      <motion.div
+                        key={ring}
+                        className="absolute inset-0 rounded-xl border"
+                        style={{ borderColor: `${category.color}30` }}
+                        initial={{ scale: 1, opacity: 0.5 }}
+                        animate={{ scale: 1.8, opacity: 0 }}
+                        transition={{ duration: 1.5, repeat: Infinity, delay: ring * 0.5 }}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Content */}
+                  <h3
+                    className="text-lg font-semibold mb-3 transition-colors"
+                    style={{ color: isActive ? category.color : "#fff" }}
+                  >
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-white/50 leading-relaxed mb-5">{feature.description}</p>
+
+                  {/* Stats with animation */}
+                  <div className="flex gap-6 pt-5 border-t border-white/[0.05]">
+                    {feature.stats.map((stat, statIndex) => (
+                      <motion.div
+                        key={stat.label}
+                        className="flex flex-col gap-1"
+                        initial={{ opacity: 0 }}
+                        animate={isInView ? { opacity: 1 } : {}}
+                        transition={{ delay: i * 0.15 + statIndex * 0.1 }}
+                      >
+                        <span className="text-[11px] text-white/30 uppercase tracking-wider">{stat.label}</span>
+                        <motion.span
+                          className="text-sm font-medium"
+                          style={{ color: isActive ? category.color : "rgba(255,255,255,0.7)" }}
+                          animate={isActive ? { scale: [1, 1.05, 1] } : {}}
+                          transition={{ duration: 1, repeat: Infinity }}
+                        >
+                          {stat.value}
+                        </motion.span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Additional Features Grid with staggered animation
+const AdditionalFeaturesGrid = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+
+  return (
+    <div ref={containerRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {additionalFeatures.map((feature, i) => (
+        <motion.div
+          key={feature}
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+          transition={{ delay: i * 0.05, duration: 0.4 }}
+          whileHover={{ scale: 1.05, y: -2 }}
+          className="group"
+        >
+          <div className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-sky-500/30 transition-all cursor-pointer">
+            <motion.div
+              className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0"
+              whileHover={{
+                scale: 1.2,
+                backgroundColor: "rgba(16,185,129,0.3)",
+              }}
+            >
+              <Check className="w-3 h-3 text-emerald-400" />
+            </motion.div>
+            <span className="text-sm text-white/60 group-hover:text-white/80 transition-colors">{feature}</span>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+};
+
+// Comparison Table with animated rows
+const ComparisonTable = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const [hoveredRow, setHoveredRow] = useState<number | null>(null);
+
+  const rows = [
+    { metric: "Speech Accuracy", asklena: "99.7%", others: "~95%" },
+    { metric: "Latency", asklena: "<100ms", others: "200-500ms" },
+    { metric: "Languages", asklena: "127", others: "20-50" },
+    { metric: "Custom Training", asklena: true, others: false },
+    { metric: "Edge Deployment", asklena: true, others: false },
+    { metric: "SOC 2 Certified", asklena: true, others: "Varies" },
+  ];
+
+  return (
+    <motion.div
+      ref={containerRef}
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      className="relative rounded-2xl bg-white/[0.02] border border-white/[0.08] overflow-hidden"
+    >
+      {/* Animated top border */}
+      <motion.div
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500 to-transparent"
+        animate={{
+          opacity: [0.3, 0.6, 0.3],
+        }}
+        transition={{ duration: 3, repeat: Infinity }}
+      />
+
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="border-b border-white/[0.06]">
+              <th className="text-left p-6 text-xs text-white/40 uppercase tracking-wider">Metric</th>
+              <th className="text-center p-6 font-semibold text-sky-400">AskLena</th>
+              <th className="text-center p-6 text-xs text-white/40">Industry Avg</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <motion.tr
+                key={row.metric}
+                initial={{ opacity: 0, x: -20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ delay: i * 0.1 }}
+                onMouseEnter={() => setHoveredRow(i)}
+                onMouseLeave={() => setHoveredRow(null)}
+                className={`${i !== rows.length - 1 ? "border-b border-white/[0.04]" : ""} ${
+                  hoveredRow === i ? "bg-sky-500/5" : ""
+                } transition-colors`}
+              >
+                <td className="p-6 text-white/60 text-sm">{row.metric}</td>
+                <td className="p-6 text-center">
+                  {typeof row.asklena === "boolean" ? (
+                    row.asklena ? (
+                      <motion.div
+                        className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto"
+                        animate={hoveredRow === i ? {
+                          scale: [1, 1.2, 1],
+                          boxShadow: ["0 0 0px rgba(16,185,129,0)", "0 0 15px rgba(16,185,129,0.5)", "0 0 0px rgba(16,185,129,0)"],
+                        } : {}}
+                        transition={{ duration: 1, repeat: hoveredRow === i ? Infinity : 0 }}
+                      >
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      </motion.div>
+                    ) : (
+                      <span className="text-white/30">—</span>
+                    )
+                  ) : (
+                    <motion.span
+                      className="font-medium text-sky-400"
+                      animate={hoveredRow === i ? { scale: [1, 1.1, 1] } : {}}
+                      transition={{ duration: 0.5 }}
+                    >
+                      {row.asklena}
+                    </motion.span>
+                  )}
+                </td>
+                <td className="p-6 text-center">
+                  {typeof row.others === "boolean" ? (
+                    row.others ? (
+                      <div className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto">
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      </div>
+                    ) : (
+                      <span className="text-white/30">—</span>
+                    )
+                  ) : (
+                    <span className="text-sm text-white/40">{row.others}</span>
+                  )}
+                </td>
+              </motion.tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </motion.div>
+  );
 };
 
 function Features() {
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
-      <div className="fixed inset-0 system-grid opacity-40 pointer-events-none" />
-      <div className="fixed inset-0 bg-radial-top pointer-events-none" />
-      <div className="fixed inset-0 bg-vignette pointer-events-none" />
+      {/* Animated backgrounds */}
+      <div className="fixed inset-0 pointer-events-none">
+        <AnimatedGrid opacity={0.4} />
+        <GradientBlobs />
+        <div className="absolute inset-0 bg-radial-top" />
+        <div className="absolute inset-0 bg-vignette" />
+      </div>
       <div className="noise-overlay" />
 
       <Navbar />
 
       {/* Hero */}
       <section className="relative pt-32 pb-24">
+        <FloatingParticles count={30} />
+
         <div className="max-w-6xl mx-auto px-6">
           <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             className="max-w-4xl"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-              <Zap className="w-4 h-4 text-sky-400" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8"
+            >
+              <motion.div
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              >
+                <Zap className="w-4 h-4 text-sky-400" />
+              </motion.div>
               <span className="text-sm text-white/50">system.features</span>
             </motion.div>
 
-            <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8"
+            >
               <span className="text-white">Complete</span>
               <br />
-              <span className="text-sky-400">Feature Matrix</span>
+              <motion.span
+                className="text-sky-400 inline-block"
+                animate={{
+                  textShadow: [
+                    "0 0 20px rgba(14,165,233,0.3)",
+                    "0 0 40px rgba(14,165,233,0.5)",
+                    "0 0 20px rgba(14,165,233,0.3)",
+                  ],
+                }}
+                transition={{ duration: 3, repeat: Infinity }}
+              >
+                Feature Matrix
+              </motion.span>
             </motion.h1>
 
-            <motion.p variants={fadeInUp} className="text-xl text-white/50 leading-relaxed max-w-2xl">
-              Every capability you need to build, deploy, and scale intelligent 
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="text-xl text-white/50 leading-relaxed max-w-2xl"
+            >
+              Every capability you need to build, deploy, and scale intelligent
               voice experiences at enterprise level.
             </motion.p>
           </motion.div>
@@ -209,53 +637,7 @@ function Features() {
       {featureCategories.map((category, categoryIndex) => (
         <section key={category.title} className="relative py-20 border-t border-white/[0.05]">
           <div className="max-w-6xl mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-12"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
-                  <category.icon className="w-5 h-5 text-sky-400" />
-                </div>
-                <span className="text-sm text-white/40 uppercase tracking-widest">
-                  {category.title}
-                </span>
-              </div>
-            </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {category.features.map((feature, i) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="neural-module"
-                >
-                  {/* Icon */}
-                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5">
-                    <feature.icon className="w-5 h-5 text-sky-400" />
-                  </div>
-                  
-                  {/* Content */}
-                  <h3 className="text-lg font-semibold text-white mb-3">{feature.title}</h3>
-                  <p className="text-sm text-white/50 leading-relaxed mb-5">{feature.description}</p>
-                  
-                  {/* Stats - FIXED LAYOUT */}
-                  <div className="flex gap-6 pt-5 border-t border-white/[0.05]">
-                    {feature.stats.map((stat) => (
-                      <div key={stat.label} className="flex flex-col gap-1">
-                        <span className="text-[11px] text-white/30 uppercase tracking-wider">{stat.label}</span>
-                        <span className="text-sm font-medium text-sky-400">{stat.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <FeatureNetwork category={category} categoryIndex={categoryIndex} />
           </div>
         </section>
       ))}
@@ -277,23 +659,7 @@ function Features() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {additionalFeatures.map((feature, i) => (
-              <motion.div
-                key={feature}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.03 }}
-                className="flex items-center gap-3 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.04] hover:border-sky-500/30 transition-all"
-              >
-                <div className="w-5 h-5 rounded-lg bg-emerald-500/15 flex items-center justify-center flex-shrink-0">
-                  <Check className="w-3 h-3 text-emerald-400" />
-                </div>
-                <span className="text-sm text-white/60">{feature}</span>
-              </motion.div>
-            ))}
-          </div>
+          <AdditionalFeaturesGrid />
         </div>
       </section>
 
@@ -314,102 +680,38 @@ function Features() {
             </h2>
           </motion.div>
 
+          <ComparisonTable />
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-32">
+        <GradientBlobs />
+
+        <div className="max-w-3xl mx-auto px-6 text-center relative">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="system-panel overflow-hidden p-0"
           >
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="border-b border-white/[0.06]">
-                    <th className="text-left p-6 text-xs text-white/40 uppercase tracking-wider">Metric</th>
-                    <th className="text-center p-6 font-semibold text-sky-400">AskLena</th>
-                    <th className="text-center p-6 text-xs text-white/40">Industry Avg</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { metric: "Speech Accuracy", asklena: "99.7%", others: "~95%" },
-                    { metric: "Latency", asklena: "<100ms", others: "200-500ms" },
-                    { metric: "Languages", asklena: "127", others: "20-50" },
-                    { metric: "Custom Training", asklena: true, others: false },
-                    { metric: "Edge Deployment", asklena: true, others: false },
-                    { metric: "SOC 2 Certified", asklena: true, others: "Varies" },
-                  ].map((row, i) => (
-                    <tr key={row.metric} className={i !== 5 ? "border-b border-white/[0.04]" : ""}>
-                      <td className="p-6 text-white/60 text-sm">{row.metric}</td>
-                      <td className="p-6 text-center">
-                        {typeof row.asklena === "boolean" ? (
-                          row.asklena ? (
-                            <div className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto">
-                              <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            </div>
-                          ) : (
-                            <span className="text-white/30">—</span>
-                          )
-                        ) : (
-                          <span className="font-medium text-sky-400">{row.asklena}</span>
-                        )}
-                      </td>
-                      <td className="p-6 text-center">
-                        {typeof row.others === "boolean" ? (
-                          row.others ? (
-                            <div className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto">
-                              <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            </div>
-                          ) : (
-                            <span className="text-white/30">—</span>
-                          )
-                        ) : (
-                          <span className="text-white/40">{row.others}</span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="relative py-24">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="system-panel p-12 md:p-16"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-white">
               Ready to Get Started?
             </h2>
-            <p className="text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10">
-              Experience all features with our free trial. No credit card required.
+            <p className="text-lg text-white/50 mb-10 max-w-xl mx-auto">
+              Join thousands of companies already using AskLena to power their voice experiences.
             </p>
-            
-            <div className="flex flex-wrap justify-center gap-4">
+
+            <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/signup">
-                <motion.button
-                  className="system-button system-button-primary text-base px-10 py-4"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+                <ShimmerButton primary className="text-base px-8 py-4">
                   <span>Start Free Trial</span>
                   <ArrowRight className="w-4 h-4" />
-                </motion.button>
+                </ShimmerButton>
               </Link>
               <Link href="/contact">
-                <motion.button
-                  className="system-button text-base px-10 py-4"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Contact Sales
-                </motion.button>
+                <ShimmerButton className="text-base px-8 py-4">
+                  <span>Contact Sales</span>
+                </ShimmerButton>
               </Link>
             </div>
           </motion.div>
