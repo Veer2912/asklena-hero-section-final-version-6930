@@ -47,8 +47,8 @@ function Signup() {
         >
           {/* Header */}
           <motion.div variants={fadeInUp} className="text-center mb-10">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-6">
-              <Sparkles className="w-6 h-6 text-indigo-400" />
+            <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-6">
+              <Sparkles className="w-6 h-6 text-sky-400" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-3">Create Account</h1>
             <p className="text-white/50">
@@ -136,13 +136,13 @@ function Signup() {
               {/* Terms */}
               <div className="flex items-start gap-3 py-2">
                 <div className="w-5 h-5 rounded bg-white/[0.03] border border-white/[0.1] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Check className="w-3 h-3 text-indigo-400" />
+                  <Check className="w-3 h-3 text-sky-400" />
                 </div>
                 <p className="text-xs text-white/40 leading-relaxed">
                   By creating an account, you agree to our{" "}
-                  <a href="#" className="text-indigo-400 hover:text-indigo-300">Terms of Service</a>
+                  <a href="#" className="text-sky-400 hover:text-sky-300">Terms of Service</a>
                   {" "}and{" "}
-                  <a href="#" className="text-indigo-400 hover:text-indigo-300">Privacy Policy</a>
+                  <a href="#" className="text-sky-400 hover:text-sky-300">Privacy Policy</a>
                 </p>
               </div>
 
@@ -175,7 +175,7 @@ function Signup() {
               <p className="text-sm text-white/40">
                 Already have an account?{" "}
                 <Link href="/login">
-                  <span className="text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer">
+                  <span className="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                     Sign in
                   </span>
                 </Link>

@@ -117,14 +117,14 @@ function Pricing() {
             className="text-center max-w-4xl mx-auto"
           >
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-              <Zap className="w-4 h-4 text-indigo-400" />
+              <Zap className="w-4 h-4 text-sky-400" />
               <span className="text-sm text-white/50">pricing</span>
             </motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8">
               <span className="text-white">Simple,</span>
               <br />
-              <span className="text-indigo-400">Transparent Pricing</span>
+              <span className="text-sky-400">Transparent Pricing</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-white/50 leading-relaxed mb-14 max-w-2xl mx-auto">
@@ -141,7 +141,7 @@ function Pricing() {
                 className="relative w-16 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] transition-colors"
               >
                 <motion.div
-                  className="absolute top-1 w-6 h-6 rounded-full bg-indigo-500"
+                  className="absolute top-1 w-6 h-6 rounded-full bg-sky-500"
                   animate={{ left: isYearly ? "calc(100% - 28px)" : "4px" }}
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 />
@@ -175,17 +175,17 @@ function Pricing() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
                 className={`relative neural-module ${
-                  plan.popular ? "border-indigo-500/40 bg-indigo-500/[0.03]" : ""
+                  plan.popular ? "border-sky-500/40 bg-sky-500/[0.03]" : ""
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
+                  <div className="absolute -top-px left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500 to-transparent" />
                 )}
 
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="text-xl font-bold text-white">{plan.name}</h3>
                   {plan.popular && (
-                    <span className="px-3 py-1 rounded-lg bg-indigo-500/15 text-xs text-indigo-400 font-medium uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-lg bg-sky-500/15 text-xs text-sky-400 font-medium uppercase tracking-wider">
                       Popular
                     </span>
                   )}
@@ -253,7 +253,7 @@ function Pricing() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               Feature Matrix
             </span>
             <h2 className="text-3xl font-bold text-white">Compare Plans</h2>
@@ -271,7 +271,7 @@ function Pricing() {
                   <tr className="border-b border-white/[0.06]">
                     <th className="text-left p-6 text-xs text-white/40 uppercase tracking-wider">Feature</th>
                     <th className="text-center p-6 text-sm text-white/50">Starter</th>
-                    <th className="text-center p-6 font-semibold text-indigo-400 bg-indigo-500/5">Pro</th>
+                    <th className="text-center p-6 font-semibold text-sky-400 bg-sky-500/5">Pro</th>
                     <th className="text-center p-6 text-sm text-white/50">Enterprise</th>
                   </tr>
                 </thead>
@@ -289,7 +289,7 @@ function Pricing() {
                     <tr key={row.feature} className={i !== 7 ? "border-b border-white/[0.04]" : ""}>
                       <td className="p-6 text-white/60 text-sm">{row.feature}</td>
                       {(["starter", "pro", "enterprise"] as const).map((tier) => (
-                        <td key={tier} className={`p-6 text-center ${tier === "pro" ? "bg-indigo-500/5" : ""}`}>
+                        <td key={tier} className={`p-6 text-center ${tier === "pro" ? "bg-sky-500/5" : ""}`}>
                           {typeof row[tier] === "boolean" ? (
                             row[tier] ? (
                               <div className="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center mx-auto">
@@ -323,7 +323,7 @@ function Pricing() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               FAQ
             </span>
             <h2 className="text-3xl font-bold text-white">Common Questions</h2>
@@ -380,8 +380,8 @@ function Pricing() {
             viewport={{ once: true }}
             className="system-panel p-12 md:p-16"
           >
-            <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-8">
-              <Sparkles className="w-7 h-7 text-indigo-400" />
+            <div className="w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-8">
+              <Sparkles className="w-7 h-7 text-sky-400" />
             </div>
             
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-5">

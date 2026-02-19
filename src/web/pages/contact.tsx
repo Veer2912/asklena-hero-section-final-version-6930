@@ -87,13 +87,13 @@ function Contact() {
             className="text-center max-w-4xl mx-auto"
           >
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-              <MessageSquare className="w-4 h-4 text-indigo-400" />
+              <MessageSquare className="w-4 h-4 text-sky-400" />
               <span className="text-sm text-white/50">contact</span>
             </motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-8">
               <span className="text-white">Get in </span>
-              <span className="text-indigo-400">Touch</span>
+              <span className="text-sky-400">Touch</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-white/50 leading-relaxed max-w-2xl mx-auto">
@@ -117,12 +117,12 @@ function Contact() {
                 transition={{ delay: i * 0.1 }}
                 className="neural-module group"
               >
-                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-5 group-hover:bg-indigo-500/20 transition-colors">
-                  <method.icon className="w-5 h-5 text-indigo-400" />
+                <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5 group-hover:bg-sky-500/20 transition-colors">
+                  <method.icon className="w-5 h-5 text-sky-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">{method.title}</h3>
                 <p className="text-sm text-white/40 mb-3">{method.description}</p>
-                <p className="text-sm text-indigo-400 font-medium">{method.value}</p>
+                <p className="text-sm text-sky-400 font-medium">{method.value}</p>
               </motion.a>
             ))}
           </div>

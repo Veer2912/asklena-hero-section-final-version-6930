@@ -108,14 +108,14 @@ function Product() {
             className="max-w-4xl"
           >
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-              <Terminal className="w-4 h-4 text-indigo-400" />
+              <Terminal className="w-4 h-4 text-sky-400" />
               <span className="text-sm text-white/50">system.architecture</span>
             </motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05] mb-8">
               <span className="text-white">The Complete</span>
               <br />
-              <span className="text-indigo-400">Voice AI Platform</span>
+              <span className="text-sky-400">Voice AI Platform</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-white/50 leading-relaxed mb-10 max-w-2xl">
@@ -155,7 +155,7 @@ function Product() {
             viewport={{ once: true }}
             className="mb-16"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               System Architecture
             </span>
             <h2 className="text-4xl font-bold text-white">
@@ -176,8 +176,8 @@ function Product() {
                 <div className="flex flex-col md:flex-row md:items-center gap-6">
                   {/* Icon & Name */}
                   <div className="flex items-center gap-5 md:w-1/3">
-                    <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center flex-shrink-0">
-                      <layer.icon className="w-5 h-5 text-indigo-400" />
+                    <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center flex-shrink-0">
+                      <layer.icon className="w-5 h-5 text-sky-400" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-lg font-semibold text-white truncate">{layer.name}</h3>
@@ -196,7 +196,7 @@ function Product() {
                     {Object.entries(layer.metrics).map(([key, val]) => (
                       <div key={key} className="flex flex-col gap-1">
                         <span className="text-xs text-white/40 uppercase tracking-wider">{key}</span>
-                        <span className="text-sm font-semibold text-indigo-400">{val}</span>
+                        <span className="text-sm font-semibold text-sky-400">{val}</span>
                       </div>
                     ))}
                   </div>
@@ -216,7 +216,7 @@ function Product() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               Core Modules
             </span>
             <h2 className="text-4xl font-bold text-white">
@@ -235,10 +235,10 @@ function Product() {
                 className="neural-module"
               >
                 <div className="flex items-start justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    <cap.icon className="w-5 h-5 text-indigo-400" />
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                    <cap.icon className="w-5 h-5 text-sky-400" />
                   </div>
-                  <code className="text-xs text-indigo-400/60 bg-indigo-400/5 px-3 py-1.5 rounded-lg font-mono">
+                  <code className="text-xs text-sky-400/60 bg-sky-400/5 px-3 py-1.5 rounded-lg font-mono">
                     {cap.code}
                   </code>
                 </div>
@@ -259,7 +259,7 @@ function Product() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+              <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
                 Developer API
               </span>
               <h2 className="text-4xl font-bold mb-6 text-white">
@@ -320,15 +320,15 @@ function Product() {
               </div>
               <pre className="p-6 text-sm font-mono overflow-x-auto">
                 <code className="text-white/80">
-                  <span className="text-indigo-400">import</span>
+                  <span className="text-sky-400">import</span>
                   {" { AskLena } "}
-                  <span className="text-indigo-400">from</span>
+                  <span className="text-sky-400">from</span>
                   {" "}
                   <span className="text-emerald-400">'@asklena/sdk'</span>
                   {"\n\n"}
-                  <span className="text-indigo-400">const</span>
+                  <span className="text-sky-400">const</span>
                   {" agent = "}
-                  <span className="text-indigo-400">new</span>
+                  <span className="text-sky-400">new</span>
                   {" AskLena({\n"}
                   {"  apiKey: process.env."}
                   <span className="text-amber-400">ASKLENA_KEY</span>
@@ -336,11 +336,11 @@ function Product() {
                   {"  model: "}
                   <span className="text-emerald-400">'voice-ultra'</span>
                   {"\n})\n\n"}
-                  <span className="text-indigo-400">await</span>
+                  <span className="text-sky-400">await</span>
                   {" agent."}
                   <span className="text-amber-400">listen</span>
                   {"()\n"}
-                  <span className="text-indigo-400">await</span>
+                  <span className="text-sky-400">await</span>
                   {" agent."}
                   <span className="text-amber-400">respond</span>
                   {"()"}

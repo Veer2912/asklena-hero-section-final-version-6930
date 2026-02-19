@@ -26,23 +26,63 @@ export const HeroOrb = () => {
       ref={containerRef}
       className="relative w-full h-[500px] flex items-center justify-center"
     >
+      {/* Animated background grid */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px)
+            `,
+            backgroundSize: "60px 60px",
+          }}
+          animate={{
+            backgroundPosition: ["0px 0px", "60px 60px"],
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        />
+      </div>
+
+      {/* Pulsing rings from center */}
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute rounded-full border border-sky-500/20"
+          style={{
+            width: 200,
+            height: 200,
+          }}
+          animate={{
+            scale: [1, 4],
+            opacity: [0.6, 0],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            delay: i * 1.3,
+            ease: "easeOut",
+          }}
+        />
+      ))}
+
       {/* Background glow */}
       <div className="absolute inset-0 flex items-center justify-center">
         <motion.div
           className="absolute w-[500px] h-[500px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 60%)",
+            background: "radial-gradient(circle, rgba(14,165,233,0.2) 0%, transparent 60%)",
           }}
           animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.5, 0.7, 0.5],
+            scale: [1, 1.15, 1],
+            opacity: [0.5, 0.8, 0.5],
           }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           className="absolute w-[350px] h-[350px] rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 60%)",
+            background: "radial-gradient(circle, rgba(14,165,233,0.25) 0%, transparent 60%)",
           }}
           animate={{
             scale: [1.1, 1, 1.1],
@@ -55,7 +95,7 @@ export const HeroOrb = () => {
       <div className="absolute inset-0 flex items-center justify-center">
         {/* Outer ring */}
         <motion.div
-          className="absolute w-[350px] h-[350px] rounded-full border border-indigo-500/10"
+          className="absolute w-[350px] h-[350px] rounded-full border border-sky-400/15"
           style={{ transform: "rotateX(75deg)" }}
           animate={{ rotateZ: 360 }}
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
@@ -63,14 +103,14 @@ export const HeroOrb = () => {
           {[0, 90, 180, 270].map((angle, i) => (
             <motion.div
               key={i}
-              className="absolute w-2 h-2 rounded-full bg-indigo-400"
+              className="absolute w-2.5 h-2.5 rounded-full bg-sky-400"
               style={{
                 top: "50%",
                 left: "50%",
                 transform: `rotate(${angle}deg) translateX(175px) translateY(-50%)`,
-                boxShadow: "0 0 10px rgba(99,102,241,0.6)",
+                boxShadow: "0 0 15px rgba(14,165,233,0.8)",
               }}
-              animate={{ opacity: [0.4, 1, 0.4] }}
+              animate={{ opacity: [0.4, 1, 0.4], scale: [1, 1.3, 1] }}
               transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
             />
           ))}
@@ -78,7 +118,7 @@ export const HeroOrb = () => {
 
         {/* Inner ring */}
         <motion.div
-          className="absolute w-[240px] h-[240px] rounded-full border border-indigo-500/15"
+          className="absolute w-[240px] h-[240px] rounded-full border border-sky-400/20"
           style={{ transform: "rotateX(70deg) rotateY(20deg)" }}
           animate={{ rotateZ: -360 }}
           transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
@@ -86,12 +126,35 @@ export const HeroOrb = () => {
           {[0, 120, 240].map((angle, i) => (
             <motion.div
               key={i}
-              className="absolute w-1.5 h-1.5 rounded-full bg-indigo-300"
+              className="absolute w-2 h-2 rounded-full bg-sky-300"
               style={{
                 top: "50%",
                 left: "50%",
                 transform: `rotate(${angle}deg) translateX(120px) translateY(-50%)`,
-                boxShadow: "0 0 8px rgba(99,102,241,0.5)",
+                boxShadow: "0 0 12px rgba(56,189,248,0.7)",
+              }}
+              animate={{ opacity: [0.5, 1, 0.5] }}
+              transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.3 }}
+            />
+          ))}
+        </motion.div>
+
+        {/* Third tilted ring */}
+        <motion.div
+          className="absolute w-[300px] h-[300px] rounded-full border border-cyan-400/10"
+          style={{ transform: "rotateX(60deg) rotateY(-30deg)" }}
+          animate={{ rotateZ: 360 }}
+          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+        >
+          {[0, 180].map((angle, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1.5 h-1.5 rounded-full bg-cyan-400"
+              style={{
+                top: "50%",
+                left: "50%",
+                transform: `rotate(${angle}deg) translateX(150px) translateY(-50%)`,
+                boxShadow: "0 0 10px rgba(34,211,238,0.6)",
               }}
             />
           ))}
@@ -105,20 +168,20 @@ export const HeroOrb = () => {
       >
         {/* Ambient glow */}
         <motion.div
-          className="absolute -inset-16 rounded-full"
+          className="absolute -inset-20 rounded-full"
           style={{
-            background: "radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 60%)",
+            background: "radial-gradient(circle, rgba(14,165,233,0.4) 0%, transparent 60%)",
           }}
           animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.6, 0.9, 0.6],
+            scale: [1, 1.25, 1],
+            opacity: [0.6, 1, 0.6],
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         />
 
         {/* Main orb */}
         <motion.div
-          className="relative w-32 h-32"
+          className="relative w-36 h-36"
           animate={{ y: [-5, 5, -5] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         >
@@ -126,56 +189,64 @@ export const HeroOrb = () => {
           <div 
             className="absolute inset-0 rounded-full overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(99,102,241,0.3) 50%, rgba(99,102,241,0.1) 100%)",
-              border: "1px solid rgba(255,255,255,0.3)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(14,165,233,0.4) 50%, rgba(14,165,233,0.15) 100%)",
+              border: "1px solid rgba(255,255,255,0.35)",
               backdropFilter: "blur(20px)",
-              boxShadow: "inset 0 0 30px rgba(99,102,241,0.3), 0 0 60px rgba(99,102,241,0.2)",
+              boxShadow: "inset 0 0 40px rgba(14,165,233,0.4), 0 0 80px rgba(14,165,233,0.3)",
             }}
           >
             {/* Inner glow */}
             <motion.div
               className="absolute inset-4 rounded-full"
               style={{
-                background: "radial-gradient(circle at 40% 40%, rgba(255,255,255,0.8), rgba(99,102,241,0.6), rgba(99,102,241,0.3))",
+                background: "radial-gradient(circle at 40% 40%, rgba(255,255,255,0.9), rgba(56,189,248,0.7), rgba(14,165,233,0.4))",
               }}
               animate={{
-                scale: [1, 1.1, 1],
+                scale: [1, 1.15, 1],
                 opacity: [0.8, 1, 0.8],
               }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
             
             {/* Light reflections */}
-            <div className="absolute top-4 left-6 w-6 h-6 rounded-full bg-white/40 blur-lg" />
-            <div className="absolute top-3 left-7 w-2 h-2 rounded-full bg-white/80" />
+            <div className="absolute top-5 left-7 w-7 h-7 rounded-full bg-white/50 blur-lg" />
+            <div className="absolute top-4 left-8 w-2.5 h-2.5 rounded-full bg-white/90" />
           </div>
         </motion.div>
       </motion.div>
 
-      {/* Floating particles */}
+      {/* Floating particles - more of them with varied sizes */}
       {[
-        { x: -150, y: -80, delay: 0 },
-        { x: 140, y: -60, delay: 0.5 },
-        { x: -120, y: 100, delay: 1 },
-        { x: 160, y: 80, delay: 1.5 },
-        { x: -80, y: -130, delay: 2 },
-        { x: 100, y: 130, delay: 2.5 },
+        { x: -150, y: -80, delay: 0, size: 1.5 },
+        { x: 140, y: -60, delay: 0.5, size: 2 },
+        { x: -120, y: 100, delay: 1, size: 1.5 },
+        { x: 160, y: 80, delay: 1.5, size: 2 },
+        { x: -80, y: -130, delay: 2, size: 1 },
+        { x: 100, y: 130, delay: 2.5, size: 1.5 },
+        { x: -180, y: 30, delay: 0.3, size: 1 },
+        { x: 180, y: -20, delay: 0.8, size: 1.5 },
+        { x: -50, y: 150, delay: 1.2, size: 2 },
+        { x: 60, y: -150, delay: 1.8, size: 1 },
+        { x: -200, y: -50, delay: 2.2, size: 1.5 },
+        { x: 200, y: 50, delay: 2.8, size: 1 },
       ].map((particle, i) => (
         <motion.div
           key={i}
-          className="absolute w-1.5 h-1.5 rounded-full bg-indigo-400/60"
+          className="absolute rounded-full bg-sky-400"
           style={{ 
             left: `calc(50% + ${particle.x}px)`, 
             top: `calc(50% + ${particle.y}px)`,
-            boxShadow: "0 0 6px rgba(99,102,241,0.5)",
+            width: `${particle.size * 4}px`,
+            height: `${particle.size * 4}px`,
+            boxShadow: `0 0 ${particle.size * 6}px rgba(14,165,233,0.6)`,
           }}
           animate={{
-            opacity: [0.3, 0.8, 0.3],
-            y: [0, -8, 0],
-            scale: [1, 1.3, 1],
+            opacity: [0.3, 0.9, 0.3],
+            y: [0, -12, 0],
+            scale: [1, 1.4, 1],
           }}
           transition={{
-            duration: 3,
+            duration: 3 + particle.size,
             repeat: Infinity,
             delay: particle.delay,
             ease: "easeInOut",
@@ -183,20 +254,22 @@ export const HeroOrb = () => {
         />
       ))}
 
-      {/* Connection lines to center */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-30">
+      {/* Data stream lines */}
+      <svg className="absolute inset-0 w-full h-full pointer-events-none">
         <defs>
-          <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#6366F1" stopOpacity="0" />
-            <stop offset="50%" stopColor="#6366F1" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#6366F1" stopOpacity="0" />
+          <linearGradient id="line-gradient-sky" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0" />
+            <stop offset="50%" stopColor="#0EA5E9" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#0EA5E9" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[
-          { x1: "30%", y1: "35%", x2: "50%", y2: "50%" },
-          { x1: "70%", y1: "30%", x2: "50%", y2: "50%" },
-          { x1: "25%", y1: "60%", x2: "50%", y2: "50%" },
-          { x1: "75%", y1: "65%", x2: "50%", y2: "50%" },
+          { x1: "25%", y1: "30%", x2: "50%", y2: "50%" },
+          { x1: "75%", y1: "25%", x2: "50%", y2: "50%" },
+          { x1: "20%", y1: "65%", x2: "50%", y2: "50%" },
+          { x1: "80%", y1: "70%", x2: "50%", y2: "50%" },
+          { x1: "35%", y1: "75%", x2: "50%", y2: "50%" },
+          { x1: "65%", y1: "20%", x2: "50%", y2: "50%" },
         ].map((line, i) => (
           <motion.line
             key={i}
@@ -204,15 +277,53 @@ export const HeroOrb = () => {
             y1={line.y1}
             x2={line.x2}
             y2={line.y2}
-            stroke="url(#line-gradient)"
+            stroke="url(#line-gradient-sky)"
             strokeWidth="1"
-            strokeDasharray="6 4"
-            initial={{ pathLength: 0 }}
-            animate={{ strokeDashoffset: [-20, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
+            strokeDasharray="8 6"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ 
+              strokeDashoffset: [-30, 0],
+              opacity: [0.2, 0.5, 0.2],
+            }}
+            transition={{ 
+              duration: 3, 
+              repeat: Infinity, 
+              ease: "linear", 
+              delay: i * 0.4,
+            }}
           />
         ))}
       </svg>
+
+      {/* Floating data nodes */}
+      {[
+        { x: -170, y: -100, label: "99.7%" },
+        { x: 170, y: -80, label: "<23ms" },
+        { x: -160, y: 110, label: "127 langs" },
+        { x: 160, y: 100, label: "200+ nodes" },
+      ].map((node, i) => (
+        <motion.div
+          key={i}
+          className="absolute px-3 py-1.5 rounded-lg bg-black/60 border border-sky-500/30 backdrop-blur-sm"
+          style={{ 
+            left: `calc(50% + ${node.x}px)`, 
+            top: `calc(50% + ${node.y}px)`,
+          }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ 
+            opacity: [0.5, 0.9, 0.5],
+            y: [0, -5, 0],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            delay: i * 0.7,
+            ease: "easeInOut",
+          }}
+        >
+          <span className="text-xs font-medium text-sky-400">{node.label}</span>
+        </motion.div>
+      ))}
     </div>
   );
 };

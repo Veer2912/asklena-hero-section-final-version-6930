@@ -85,7 +85,7 @@ function About() {
             className="max-w-4xl"
           >
             <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-8">
-              <Award className="w-4 h-4 text-indigo-400" />
+              <Award className="w-4 h-4 text-sky-400" />
               <span className="text-sm text-white/50">about</span>
             </motion.div>
 
@@ -93,7 +93,7 @@ function About() {
               <span className="text-white">Building the</span>
               <br />
               <span className="text-white">Future of </span>
-              <span className="text-indigo-400">Voice</span>
+              <span className="text-sky-400">Voice</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-white/50 leading-relaxed max-w-2xl">
@@ -117,7 +117,7 @@ function About() {
                 transition={{ delay: i * 0.1 }}
                 className="text-center"
               >
-                <div className="text-4xl md:text-5xl font-bold text-indigo-400 mb-2">
+                <div className="text-4xl md:text-5xl font-bold text-sky-400 mb-2">
                   {stat.value}
                 </div>
                 <div className="text-sm text-white/40">{stat.label}</div>
@@ -136,7 +136,7 @@ function About() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+              <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
                 Our Purpose
               </span>
               <h2 className="text-4xl font-bold mb-6 text-white">
@@ -184,7 +184,7 @@ function About() {
                     transition={{ delay: i * 0.1 }}
                     className="p-6 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center"
                   >
-                    <item.icon className="w-6 h-6 text-indigo-400 mx-auto mb-4" />
+                    <item.icon className="w-6 h-6 text-sky-400 mx-auto mb-4" />
                     <div className="text-2xl font-bold text-white mb-1">{item.value}</div>
                     <span className="text-xs text-white/40">{item.label}</span>
                   </motion.div>
@@ -204,7 +204,7 @@ function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               What We Believe
             </span>
             <h2 className="text-4xl font-bold text-white">
@@ -222,8 +222,8 @@ function About() {
                 transition={{ delay: i * 0.1 }}
                 className="neural-module"
               >
-                <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-5">
-                  <value.icon className="w-5 h-5 text-indigo-400" />
+                <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5">
+                  <value.icon className="w-5 h-5 text-sky-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-3">{value.title}</h3>
                 <p className="text-sm text-white/50 leading-relaxed">{value.description}</p>
@@ -242,7 +242,7 @@ function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               History
             </span>
             <h2 className="text-4xl font-bold text-white">
@@ -251,7 +251,7 @@ function About() {
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-indigo-500/50 via-indigo-500/20 to-transparent" />
+            <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-sky-500/50 via-sky-500/20 to-transparent" />
 
             <div className="space-y-10">
               {milestones.map((milestone, i) => (
@@ -263,10 +263,10 @@ function About() {
                   transition={{ delay: i * 0.1 }}
                   className="relative flex items-start gap-8 pl-4"
                 >
-                  <div className="absolute left-6 -translate-x-1/2 w-3 h-3 rounded-full bg-indigo-500 z-10" style={{ boxShadow: "0 0 10px rgba(99,102,241,0.5)" }} />
+                  <div className="absolute left-6 -translate-x-1/2 w-3 h-3 rounded-full bg-sky-500 z-10" style={{ boxShadow: "0 0 10px rgba(99,102,241,0.5)" }} />
 
                   <div className="ml-12 system-panel p-6">
-                    <div className="text-2xl font-bold text-indigo-400 mb-2">{milestone.year}</div>
+                    <div className="text-2xl font-bold text-sky-400 mb-2">{milestone.year}</div>
                     <h3 className="text-lg font-semibold text-white mb-2">{milestone.title}</h3>
                     <p className="text-white/50 text-sm leading-relaxed">{milestone.description}</p>
                   </div>
@@ -286,7 +286,7 @@ function About() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <span className="text-sm text-indigo-400/80 uppercase tracking-widest mb-4 block">
+            <span className="text-sm text-sky-400/80 uppercase tracking-widest mb-4 block">
               Leadership
             </span>
             <h2 className="text-4xl font-bold text-white">
@@ -304,13 +304,13 @@ function About() {
                 transition={{ delay: i * 0.1 }}
                 className="neural-module"
               >
-                <div className="w-14 h-14 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-5">
-                  <span className="text-lg font-bold text-indigo-400">
+                <div className="w-14 h-14 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-5">
+                  <span className="text-lg font-bold text-sky-400">
                     {member.name.split(" ").map((n) => n[0]).join("")}
                   </span>
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-1">{member.name}</h3>
-                <p className="text-sm text-indigo-400/80 mb-3">{member.role}</p>
+                <p className="text-sm text-sky-400/80 mb-3">{member.role}</p>
                 <p className="text-sm text-white/50 leading-relaxed mb-5">{member.bio}</p>
                 
                 <div className="flex gap-3">

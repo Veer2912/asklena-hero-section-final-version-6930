@@ -53,11 +53,11 @@ export const Navbar = () => {
               whileTap={{ scale: 0.98 }}
             >
               <div className="relative">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center border border-indigo-400/30">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center border border-sky-400/30">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
                 <motion.div
-                  className="absolute -inset-1.5 rounded-xl bg-indigo-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute -inset-1.5 rounded-xl bg-sky-500/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 />
               </div>
               <div className="flex flex-col">
@@ -78,7 +78,7 @@ export const Navbar = () => {
                 <motion.span
                   className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                     location === link.href
-                      ? "text-indigo-400 bg-indigo-500/10"
+                      ? "text-sky-400 bg-sky-500/10"
                       : "text-white/50 hover:text-white hover:bg-white/[0.05]"
                   }`}
                   whileHover={{ scale: 1.02 }}
@@ -157,7 +157,7 @@ export const Navbar = () => {
                       <span
                         className={`block px-4 py-3.5 rounded-xl text-sm transition-colors ${
                           location === link.href
-                            ? "text-indigo-400 bg-indigo-500/10"
+                            ? "text-sky-400 bg-sky-500/10"
                             : "text-white/60 hover:text-white hover:bg-white/[0.05]"
                         }`}
                       >

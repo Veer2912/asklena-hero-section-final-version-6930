@@ -39,8 +39,8 @@ function Login() {
         >
           {/* Header */}
           <motion.div variants={fadeInUp} className="text-center mb-10">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-6">
-              <Sparkles className="w-6 h-6 text-indigo-400" />
+            <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mx-auto mb-6">
+              <Sparkles className="w-6 h-6 text-sky-400" />
             </div>
             <h1 className="text-3xl font-bold text-white mb-3">Welcome Back</h1>
             <p className="text-white/50">
@@ -69,7 +69,7 @@ function Login() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-sm text-white/50">Password</label>
-                  <a href="#" className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors">
+                  <a href="#" className="text-xs text-sky-400 hover:text-sky-300 transition-colors">
                     Forgot password?
                   </a>
                 </div>
@@ -122,7 +122,7 @@ function Login() {
               <p className="text-sm text-white/40">
                 Don't have an account?{" "}
                 <Link href="/signup">
-                  <span className="text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer">
+                  <span className="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                     Create one
                   </span>
                 </Link>
