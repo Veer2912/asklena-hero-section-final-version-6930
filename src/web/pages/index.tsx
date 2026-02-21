@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import { HeroOrb } from "../components/hero-orb";
+import { VoiceAIVisualizer } from "../components/voice-ai-visualizer";
 import { IntegrationsSection } from "../components/integrations-section";
 import { NeuralConstellation } from "../components/neural-constellation";
 import { AnimatedPipeline } from "../components/animated-pipeline";
@@ -302,14 +302,14 @@ function Index() {
               </motion.div>
             </motion.div>
 
-            {/* Right: Orb Visualization */}
+            {/* Right: Voice AI Visualization */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.3 }}
               className="relative lg:h-[600px] flex items-center justify-center"
             >
-              <HeroOrb />
+              <VoiceAIVisualizer />
             </motion.div>
           </div>
         </div>
